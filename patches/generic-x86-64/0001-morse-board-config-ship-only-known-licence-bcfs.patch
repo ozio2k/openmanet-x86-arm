@@ -1,0 +1,27 @@
+--- a/feeds/morse/essentials/mm-board-config/Makefile
++++ b/feeds/morse/essentials/mm-board-config/Makefile
+@@ -15,7 +15,7 @@
+ PKG_RELEASE=6
+ 
+ PKG_VERSION:=$(MORSE_FEED_SOURCE_VERSION)
+-PKG_RELEASE=1
++PKG_RELEASE=2
+ 
+ PKG_SOURCE_VERSION:=$(PKG_VERSION)
+ PKG_SOURCE_URL:=https://github.com/MorseMicro/morse-firmware.git
+@@ -63,7 +63,14 @@
+ 	$(INSTALL_DIR) $(1)/usr/share/morse-bcf
+ 	$(INSTALL_DIR) $(1)/lib/firmware/morse
+ 
+-	find $(PKG_BUILD_DIR)/bcf -name "*.bin" -exec $(INSTALL_DATA) {} $(1)/lib/firmware/morse/ \;
++	# OpenMANET Universal: install only BCFs whose licence is known.
++	# morse-firmware WHENCE.md lists bcf/netprisma and bcf/quectel as
++	# "License: Unknown", so they are not redistributed in these images.
++	find $(PKG_BUILD_DIR)/bcf/morsemicro $(PKG_BUILD_DIR)/bcf/azurewave -name "*.bin" -exec $(INSTALL_DATA) {} $(1)/lib/firmware/morse/ \;
++	$(INSTALL_DIR) $(1)/usr/share/licenses/morse-board-config
++	$(INSTALL_DATA) $(PKG_BUILD_DIR)/bcf/morsemicro/LICENSE $(1)/usr/share/licenses/morse-board-config/LICENSE.morsemicro
++	$(INSTALL_DATA) $(PKG_BUILD_DIR)/bcf/azurewave/LICENSE $(1)/usr/share/licenses/morse-board-config/LICENSE.azurewave
++	$(INSTALL_DATA) $(PKG_BUILD_DIR)/WHENCE.md $(1)/usr/share/licenses/morse-board-config/WHENCE.md
+ 
+ 	# Install files from override folder, including failsafe.
+ 	for file in ./files/lib/firmware/morse/*; do \
