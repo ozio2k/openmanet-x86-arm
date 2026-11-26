@@ -1,0 +1,66 @@
+# OpenMANET Universal: generic ARMv8 (UEFI/SystemReady, armsr target), USB HaLow.
+CONFIG_TARGET_armsr=y
+CONFIG_TARGET_armsr_armv8=y
+CONFIG_TARGET_armsr_armv8_DEVICE_generic=y
+CONFIG_TARGET_ROOTFS_PARTSIZE=1024
+CONFIG_TARGET_KERNEL_PARTSIZE=32
+CONFIG_GRUB_EFI_IMAGES=y
+CONFIG_TARGET_ROOTFS_SQUASHFS=y
+CONFIG_TARGET_ROOTFS_EXT4FS=n
+CONFIG_TARGET_IMAGES_GZIP=y
+CONFIG_VERSION_MANUFACTURER="OpenMANET Universal"
+CONFIG_VERSION_PRODUCT="Generic ARMv8"
+
+# Morse Micro MM8108 over USB (e.g. Gateworks GW16170). SPI/SDIO HaLow
+# modules are Raspberry Pi/SBC-only and are not built for generic PCs.
+CONFIG_PACKAGE_kmod-mm8108=y
+CONFIG_PACKAGE_mm8108-firmware=y
+CONFIG_PACKAGE_kmod-mm6108=n
+CONFIG_PACKAGE_mm6108-firmware=n
+CONFIG_PACKAGE_morse-board-config=n
+CONFIG_PACKAGE_netifd-morse=y
+CONFIG_MORSE_USB=y
+CONFIG_MORSE_USER_ACCESS=y
+CONFIG_MORSE_VENDOR_COMMAND=y
+CONFIG_MORSE_POWERSAVE_MODE=0
+CONFIG_MORSE_RC=y
+CONFIG_MORSE_MONITOR=y
+CONFIG_MORSE_DEBUGFS=y
+CONFIG_WLAN_VENDOR_MORSE=m
+
+# Board support: stable board ID for openmanetd, chip-reset guard.
+CONFIG_PACKAGE_bsp-generic-pc=y
+
+# USB host, HID (PTT buttons/CM108), USB audio, USB GNSS, USB Ethernet.
+CONFIG_PACKAGE_kmod-usb-core=y
+CONFIG_PACKAGE_kmod-usb2=y
+CONFIG_PACKAGE_kmod-usb3=y
+CONFIG_PACKAGE_kmod-usb-hid=y
+CONFIG_PACKAGE_kmod-hid-generic=y
+CONFIG_PACKAGE_kmod-usb-audio=y
+CONFIG_PACKAGE_kmod-usb-acm=y
+CONFIG_PACKAGE_kmod-usb-serial=y
+CONFIG_PACKAGE_kmod-usb-serial-pl2303=y
+CONFIG_PACKAGE_kmod-usb-serial-cp210x=y
+CONFIG_PACKAGE_kmod-usb-serial-ftdi=y
+CONFIG_PACKAGE_kmod-usb-net-rtl8152=y
+CONFIG_PACKAGE_kmod-usb-net-asix-ax88179=y
+CONFIG_PACKAGE_kmod-usb-storage=y
+CONFIG_PACKAGE_usbutils=y
+CONFIG_PACKAGE_gpsd=y
+CONFIG_PACKAGE_gpsd-clients=y
+
+# Virtual machine support (Phase 2 testing in QEMU).
+CONFIG_PACKAGE_kmod-virtio-net=y
+CONFIG_PACKAGE_kmod-mac80211-hwsim=m
+
+# Raspberry Pi/SBC-only extras that do not apply to generic PCs.
+CONFIG_PACKAGE_adsbtocot=n
+CONFIG_PACKAGE_dump1090=n
+CONFIG_PACKAGE_rtl-sdr=n
+
+
+# 9P filesystem is not needed on generic PCs; on x86_64 (XEN=y) the kmod
+# leaves NET_9P_XEN unanswered and kernel syncconfig stops.
+CONFIG_PACKAGE_kmod-fs-9p=n
+CONFIG_PACKAGE_kmod-9pnet=n
