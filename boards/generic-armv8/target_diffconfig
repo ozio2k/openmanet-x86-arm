@@ -64,3 +64,8 @@ CONFIG_PACKAGE_rtl-sdr=n
 # leaves NET_9P_XEN unanswered and kernel syncconfig stops.
 CONFIG_PACKAGE_kmod-fs-9p=n
 CONFIG_PACKAGE_kmod-9pnet=n
+
+# Reproducible builds: fixed kernel build identity (otherwise the build
+# host name and user are embedded in the kernel version string).
+CONFIG_KERNEL_BUILD_USER="openmanet"
+CONFIG_KERNEL_BUILD_DOMAIN="openmanet-universal"

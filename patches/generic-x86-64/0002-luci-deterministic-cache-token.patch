@@ -1,0 +1,19 @@
+--- a/feeds/luci/luci.mk
++++ b/feeds/luci/luci.mk
+@@ -273,12 +273,11 @@
+   endef
+ endif
+ 
++# OpenMANET Universal: derive the cache-busting token from the package
++# version and SOURCE_DATE_EPOCH instead of /dev/urandom, so identical
++# sources produce identical images (reproducible builds).
+ define SubstituteVersion
+-	if [ -e "/dev/urandom" ]; then \
+-		REV=$$$$(tr -dc A-Za-z0-9 </dev/urandom | head -c 13); \
+-	else \
+-		REV=$(if $(PKG_VERSION),$(PKG_VERSION),$(PKG_SRC_VERSION)); \
+-	fi; \
++	REV=$$$$(printf '%s' '$(PKG_NAME) $(if $(PKG_VERSION),$(PKG_VERSION),$(PKG_SRC_VERSION)) $(SOURCE_DATE_EPOCH)' | sha256sum | head -c 13); \
+ 	$(FIND) $(1) -type f -name '*.htm' | while read src; do \
+ 		$(SED) "s/<%# *\([^ ]*\)PKG_VERSION *%>/\1$$$$REV/g" \
+ 		    -e "s/\"\(<%= *\(media\|resource\) *%>[^\"]*\.\(js\|css\)\)\"/\"\1?v=$$$$REV\"/g" \
