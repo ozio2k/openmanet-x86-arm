@@ -1,6 +1,6 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-3.0-only
-# Release policy checks on a built OpenMANET Universal image. Run inside the
+# Release policy checks on a built OpenMANET x86-ARM image. Run inside the
 # build container after tools/omu-build.sh.
 #
 # Usage: check-image.sh <bin/targets/... directory>

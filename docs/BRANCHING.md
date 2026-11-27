@@ -1,12 +1,12 @@
 # Branching and upstream updates
 
-OpenMANET Universal is maintained as a **small patch stack on top of upstream releases**. The goal is that moving to a new upstream version means rebasing a handful of commits, not merging a long-diverged branch.
+OpenMANET x86-ARM is maintained as a **small patch stack on top of upstream releases**. The goal is that moving to a new upstream version means rebasing a handful of commits, not merging a long-diverged branch.
 
 ## Repositories and branches
 
 | Repository | Branch | Purpose | Rules |
 |---|---|---|---|
-| `openmanet-universal` (this repository) | `main` | Tooling, CI, docs, `omu.lock` | Protected; changes by pull request with CI green |
+| `openmanet-x86-arm` (this repository) | `main` | Tooling, CI, docs, `omu.lock` | Protected; changes by pull request with CI green |
 | | `feature/*`, `fix/*` | Work in progress | Deleted after merge |
 | `firmware`, `packages`, `openmanetd` (forks) | upstream's own branches (`24.10`, `main`) | **Untouched mirrors** of upstream | Never commit here; update only by fast-forward from upstream |
 | | `omu/main` | Our commits on top of the current upstream base | Rebased onto each new upstream release; force-pushed only at an upstream update |

@@ -35,7 +35,7 @@ Tags: **[V]** read from the licence file or header, **[A]** assumption.
 
 ## Release-preparation update (2026-11-26)
 
-| Item | Finding | Status in OpenMANET Universal |
+| Item | Finding | Status in OpenMANET x86-ARM |
 |---|---|---|
 | Morse SLA §4 (copy of the agreement must accompany the firmware) | Upstream images ship `mm8108b2-rl.bin` and about 26 BCFs with **no licence text** [V, image root filesystem] | **Fixed:** `/usr/share/licenses/mm8108-firmware/` and `/usr/share/licenses/morse-board-config/` (packages `fcbab70`, firmware `b8b230f`); checked by `tools/check-image.sh` |
 | NetPrisma and Quectel BCFs (`bcf_wcx040_fc.bin`, `bcf_fgh100*.bin`) | morse-firmware `WHENCE.md` says **"License: Unknown"** [V] | **Fixed for generic boards:** no longer installed (firmware `b8b230f`). Upstream Pi images still ship them. |

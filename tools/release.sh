@@ -1,13 +1,13 @@
 #!/bin/bash
 # SPDX-License-Identifier: GPL-3.0-only
 # Assemble a release directory from finished builds:
-#   dist/openmanet-universal-<version>/
-#     openmanet-universal-<version>-<board>-<image>.img.gz   firmware images
+#   dist/openmanet-x86-arm-<version>/
+#     openmanet-x86-arm-<version>-<board>-<image>.img.gz   firmware images
 #     *.manifest, *.buildinfo                                  package list, build config
 #     SOURCES.txt                                              exact commits of every input
 #     LICENSES/                                                licence texts for redistributed binaries
 #     SHA256SUMS                                               checksums of everything above
-# With --sources, also writes openmanet-universal-<version>-sources.tar
+# With --sources, also writes openmanet-x86-arm-<version>-sources.tar
 # (git archives of the pinned forks and this repository, plus the OpenWrt dl/
 # directory), which is the corresponding source for the GPL binaries.
 #
@@ -23,7 +23,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION=$(sed -n 's/^OMU_VERSION=//p' "$ROOT/omu.lock")
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-omu\.[0-9]+$ ]] || { echo "bad OMU_VERSION '$VERSION'" >&2; exit 1; }
 FW="$ROOT/fork/firmware"
-OUT="$ROOT/dist/openmanet-universal-$VERSION"
+OUT="$ROOT/dist/openmanet-x86-arm-$VERSION"
 OPEN=$(awk '!/^[[:space:]]*(#|$)/ && $2=="open"' "$ROOT/tools/distribution-clearance.txt")
 if [ -n "$OPEN" ]; then
   if [ "${OMU_LOCAL_TEST:-0}" = 1 ]; then
@@ -61,9 +61,9 @@ copy_board() { # <board> <bin/targets subdir>
     [ -e "$f" ] || continue
     base=$(basename "$f")
     case "$base" in
-      openmanet-*-generic.manifest) base="openmanet-universal-$VERSION-$board.manifest" ;;
-      openmanet-*) base="openmanet-universal-$VERSION-$board-${base#*-generic-}" ;;
-      *) base="openmanet-universal-$VERSION-$board-$base" ;;
+      openmanet-*-generic.manifest) base="openmanet-x86-arm-$VERSION-$board.manifest" ;;
+      openmanet-*) base="openmanet-x86-arm-$VERSION-$board-${base#*-generic-}" ;;
+      *) base="openmanet-x86-arm-$VERSION-$board-$base" ;;
     esac
     cp "$f" "$OUT/$base"
   done
@@ -72,7 +72,7 @@ copy_board generic-x86-64
 copy_board generic-armv8
 
 {
-  echo "OpenMANET Universal $VERSION"
+  echo "OpenMANET x86-ARM $VERSION"
   echo "This repository: $(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo 'not a git checkout')"
   grep -vE '^\s*(#|$|OMU_VERSION=)' "$ROOT/omu.lock" | while read -r name commit up_url up_base up_ref; do
     echo "$name: $commit (upstream $up_url $up_ref at $up_base)"
@@ -114,8 +114,8 @@ fwlic 'ath11k-firmware-*.tar.*' ath11k-firmware '*/LICENSE.qca_firmware'
 fwlic 'wireless-regdb-*.tar.*' wireless-regdb '*/LICENSE'
 
 if [ "$WITH_SOURCES" = 1 ]; then
-  S="$OUT/openmanet-universal-$VERSION-sources"; mkdir -p "$S"
-  git -C "$ROOT" archive --prefix=openmanet-universal/ -o "$S/openmanet-universal.tar" HEAD
+  S="$OUT/openmanet-x86-arm-$VERSION-sources"; mkdir -p "$S"
+  git -C "$ROOT" archive --prefix=openmanet-x86-arm/ -o "$S/openmanet-x86-arm.tar" HEAD
   # Clearance C2: the Gateworks GW16170 board file is not redistributed, so it
   # is left out of the packages fork's archive as well as the images.
   grep -vE '^\s*(#|$|OMU_VERSION=)' "$ROOT/omu.lock" | while read -r name commit _; do
@@ -128,7 +128,7 @@ if [ "$WITH_SOURCES" = 1 ]; then
   [ -f "$FW/dl/openmanetd-1.4.0-$omd.tar.zst" ] || { echo "dl/openmanetd tarball for $omd missing" >&2; exit 1; }
   tar -C "$FW" --exclude='dl/openmanetd-*' -cf "$S/openwrt-dl.tar" dl
   tar -C "$FW" -rf "$S/openwrt-dl.tar" "dl/openmanetd-1.4.0-$omd.tar.zst"
-  tar -C "$OUT" -cf "$OUT/openmanet-universal-$VERSION-sources.tar" "$(basename "$S")"
+  tar -C "$OUT" -cf "$OUT/openmanet-x86-arm-$VERSION-sources.tar" "$(basename "$S")"
   rm -rf "$S"
 fi
 

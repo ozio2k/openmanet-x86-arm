@@ -1,6 +1,6 @@
 # Upstream contribution strategy
 
-OpenMANET Universal exists to run OpenMANET on more hardware. It does not compete with OpenMANET. Anything that would help upstream should end up upstream, so this project carries as few patches as possible. This page lists which changes qualify, in what order to offer them, and how.
+OpenMANET x86-ARM exists to run OpenMANET on more hardware. It does not compete with OpenMANET. Anything that would help upstream should end up upstream, so this project carries as few patches as possible. This page lists which changes qualify, in what order to offer them, and how.
 
 **Nothing is submitted without the maintainer's explicit approval.** Each pull request below is a proposal. The maintainer has also decided not to raise the licensing questions (go-alfred, GW16170 board file) with upstream, Gateworks or Morse for now; this plan respects that.
 

@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to OpenMANET Universal are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are `<upstream OpenMANET version>-omu.<n>`; see [`docs/RELEASING.md`](docs/RELEASING.md).
+All notable changes to OpenMANET x86-ARM are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions are `<upstream OpenMANET version>-omu.<n>`; see [`docs/RELEASING.md`](docs/RELEASING.md).
 
 ## [Unreleased]
 
@@ -8,7 +8,9 @@ Nothing yet.
 
 ## [1.8.1-omu.1] - 2026-11-27 (experimental alpha)
 
-First public release: an experimental alpha with x86-64 and ARMv8 images and their corresponding source. The images are unsigned (checksums only; no permanent release key yet), and no sustained HaLow radio link has been shown on generic hardware. Based on upstream OpenMANET **1.8.1** (firmware `641b69d1`, packages `22fef8b2`, openmanetd `dc2e0bd3`). The exact commits are in [`omu.lock`](omu.lock).
+First public release: an experimental alpha with x86-64 and ARMv8 images and their corresponding source. `SHA256SUMS` is signed with the project release key (`keys/`). No sustained HaLow radio link has been shown on generic hardware. Based on upstream OpenMANET **1.8.1** (firmware `641b69d1`, packages `22fef8b2`, openmanetd `dc2e0bd3`). The exact commits are in [`omu.lock`](omu.lock).
+
+The project was renamed from the provisional "OpenMANET Universal" to **OpenMANET x86-ARM** before this first release; images identify as `OpenMANET x86-ARM 24.10 1.8.1` and the repository is `github.com/ozio2k/openmanet-x86-arm`.
 
 ### Added
 

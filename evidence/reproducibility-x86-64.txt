@@ -1,8 +1,8 @@
-clean build 1 done: d0de62f2c651289e7718275af2066cc988284e78a55ea082c06afaeee156f861 *openmanet-universal-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz
-clean build 2 done: d0de62f2c651289e7718275af2066cc988284e78a55ea082c06afaeee156f861 *openmanet-universal-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz
-SAME   openmanet-universal-24.10-1.8.1-x86-64-generic-kernel.bin  84f7eb77b3444bc634935ca097369a9e7e57dfa26bff8fb83b5ef74c0e3ddef6
-SAME   openmanet-universal-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz  d0de62f2c651289e7718275af2066cc988284e78a55ea082c06afaeee156f861
-SAME   openmanet-universal-24.10-1.8.1-x86-64-generic-squashfs-combined.img.gz  948f48c93ab57345c6b191a99927ebf8e2859e0a8f945a6ee84b1eb1b38c74af
-SAME   openmanet-universal-24.10-1.8.1-x86-64-generic-squashfs-rootfs.img.gz  0c618145d7932e34b6e3d30e4dd3968a4bdf67223570e3663207224a07a9916e
-SAME   openmanet-universal-24.10-1.8.1-x86-64-generic.manifest  88bb36ac160ad780663efb562412099f57feac800739302c70361adc0f476019
+clean build 1 done: 7c004cca1185af85da2191f0390877c5ea124bfcd900eb992d7501bc41c3a618 *openmanet-x86-arm-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz
+clean build 2 done: 7c004cca1185af85da2191f0390877c5ea124bfcd900eb992d7501bc41c3a618 *openmanet-x86-arm-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz
+SAME   openmanet-x86-arm-24.10-1.8.1-x86-64-generic-kernel.bin  081e9899e96a72206763aab9f0a93d06f6149ebb0d7dedbfae5fcdea2fce57b3
+SAME   openmanet-x86-arm-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz  7c004cca1185af85da2191f0390877c5ea124bfcd900eb992d7501bc41c3a618
+SAME   openmanet-x86-arm-24.10-1.8.1-x86-64-generic-squashfs-combined.img.gz  5a85ceb042240e8237916deafba0d36a1920cde4b207125a13e2633c79680fe1
+SAME   openmanet-x86-arm-24.10-1.8.1-x86-64-generic-squashfs-rootfs.img.gz  1e9e1c0306d95071c76c1900c7767b598906d1cb91b3730d6f14fed72b3d3a93
+SAME   openmanet-x86-arm-24.10-1.8.1-x86-64-generic.manifest  0c25f2cb9263df366fc10b64ba69950a6bcb7cba71fd8ca812997a7b646c2752
 RESULT: builds are bit-identical

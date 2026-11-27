@@ -1,10 +1,10 @@
-# OpenMANET Universal
+# OpenMANET x86-ARM
 
-OpenMANET Universal builds [OpenMANET](https://github.com/OpenMANET) — the Wi-Fi HaLow (802.11ah) mesh radio firmware based on OpenWrt — for **generic x86-64 and ARMv8 computers** with a USB-attached Morse Micro MM8108 radio, such as the Gateworks GW16170. Upstream OpenMANET targets Raspberry Pi and a few embedded boards; this project adds two generic boards and keeps everything else as upstream ships it.
+OpenMANET x86-ARM builds [OpenMANET](https://github.com/OpenMANET) — the Wi-Fi HaLow (802.11ah) mesh radio firmware based on OpenWrt — for **generic x86-64 and ARMv8 computers** with a USB-attached Morse Micro MM8108 radio, such as the Gateworks GW16170. Upstream OpenMANET targets Raspberry Pi and a few embedded boards; this project adds two generic boards and keeps everything else as upstream ships it.
 
 > **Status: experimental alpha.** Source code and build tooling are published. Firmware images are cleared for redistribution (see [Distribution status](#distribution-status)), but no sustained HaLow radio link has been shown on generic hardware yet. Do not deploy this where a working radio link matters.
 >
-> This is an **unofficial, independent** project. It is not affiliated with or endorsed by the OpenMANET project, OpenWrt, Morse Micro or Gateworks. "OpenMANET Universal" is a provisional name ([name review](docs/reports/NAME_REVIEW.md)).
+> This is an **unofficial, independent** project. It is not affiliated with or endorsed by the OpenMANET project, OpenWrt, Morse Micro or Gateworks. "OpenMANET x86-ARM" is a provisional name ([name review](docs/reports/NAME_REVIEW.md)).
 
 ## What works, and how we know
 
@@ -40,8 +40,8 @@ See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) for the full plan and [`docs/hardwa
 | Item | Status |
 |---|---|
 | Source code (this repository and three forks) | Published |
-| Firmware images | **Licensing cleared:** openmanetd no longer contains go-alfred (C1 resolved), and the Gateworks GW16170 board file is not shipped; you install it from Gateworks with `omu-bcf` (C2). See [`docs/reports/LICENSE_CLEARANCE.md`](docs/reports/LICENSE_CLEARANCE.md). **Published:** [1.8.1-omu.1](https://github.com/ozio2k/firmware/releases) (x86-64 and ARMv8, with the corresponding source). |
-| Release signatures | Tooling ready; no permanent release key yet, so 1.8.1-omu.1 has checksums but no signature ([`keys/README.md`](keys/README.md)) |
+| Firmware images | **Licensing cleared:** openmanetd no longer contains go-alfred (C1 resolved), and the Gateworks GW16170 board file is not shipped; you install it from Gateworks with `omu-bcf` (C2). See [`docs/reports/LICENSE_CLEARANCE.md`](docs/reports/LICENSE_CLEARANCE.md). **Published:** [1.8.1-omu.1](https://github.com/ozio2k/openmanet-x86-arm/releases) (x86-64 and ARMv8, with the corresponding source). |
+| Release signatures | Releases are signed (`SHA256SUMS.sig`) with the project key in [`keys/`](keys/README.md), fingerprint `SHA256:xpVo7JkYADy2sL5D8xScbq23A53l1K8C28nGFQ+Bm9k` |
 
 ## Known issues
 
@@ -51,7 +51,7 @@ See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) for the full plan and [`docs/hardwa
 
 ## Getting started
 
-- **Download an image** from the [Releases page](https://github.com/ozio2k/firmware/releases), or **build one**: [`docs/building.md`](docs/building.md)
+- **Download an image** from the [Releases page](https://github.com/ozio2k/openmanet-x86-arm/releases), or **build one**: [`docs/building.md`](docs/building.md)
 - **Install it:** [`docs/install.md`](docs/install.md)
 - **Supported hardware:** [`docs/hardware.md`](docs/hardware.md)
 - **Recovery** (failsafe mode, reflashing, factory reset): [`docs/recovery.md`](docs/recovery.md)
@@ -61,11 +61,11 @@ See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) for the full plan and [`docs/hardwa
 
 ## How the project is organised
 
-This branch (`omu/project` of the [`ozio2k/firmware`](https://github.com/ozio2k/firmware) fork) holds the build tooling, CI, documentation and test evidence. Clone it with `git clone -b omu/project https://github.com/ozio2k/firmware.git openmanet-universal`. The firmware itself comes from the `omu/main` branches of three forks of upstream repositories, pinned by commit in [`omu.lock`](omu.lock):
+This branch (`omu/project` of the [`ozio2k/openmanet-x86-arm`](https://github.com/ozio2k/openmanet-x86-arm) fork) holds the build tooling, CI, documentation and test evidence. Clone it with `git clone -b omu/project https://github.com/ozio2k/openmanet-x86-arm.git openmanet-x86-arm`. The firmware itself comes from the `omu/main` branches of three forks of upstream repositories, pinned by commit in [`omu.lock`](omu.lock):
 
 | Fork | Upstream | What changes |
 |---|---|---|
-| [`firmware`](https://github.com/ozio2k/firmware/tree/omu/main) | [OpenMANET/firmware](https://github.com/OpenMANET/firmware) | Two generic board configs; a licence patch for the Morse board files |
+| [`firmware`](https://github.com/ozio2k/openmanet-x86-arm/tree/omu/main) | [OpenMANET/firmware](https://github.com/OpenMANET/firmware) | Two generic board configs; a licence patch for the Morse board files |
 | [`packages`](https://github.com/ozio2k/packages/tree/omu/main) | [OpenMANET/packages](https://github.com/OpenMANET/packages) | A board support package, a diagnostic tool, a driver log message, licence fixes, a pinned openmanetd |
 | [`openmanetd`](https://github.com/ozio2k/openmanetd/tree/omu/main) | [OpenMANET/openmanetd](https://github.com/OpenMANET/openmanetd) | Recognises the two generic board IDs |
 

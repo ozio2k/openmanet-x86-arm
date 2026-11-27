@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run a command in the rootless OpenMANET Universal build container.
+# Run a command in the rootless OpenMANET x86-ARM build container.
 # Workspace is mounted at /work; processes run as the invoking user (keep-id),
 # so no files are created as root and OpenWrt's "don't build as root" holds.
 set -eu

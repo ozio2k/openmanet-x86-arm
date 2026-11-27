@@ -13,7 +13,7 @@ SIGNERS="${2:-$ROOT/keys/allowed_signers}"
 for f in "$DIR/SHA256SUMS" "$DIR/SHA256SUMS.sig" "$SIGNERS"; do
   [ -f "$f" ] || { echo "$f not found" >&2; exit 1; }
 done
-ssh-keygen -Y verify -f "$SIGNERS" -I release@openmanet-universal -n omu-release \
+ssh-keygen -Y verify -f "$SIGNERS" -I release@openmanet-x86-arm -n omu-release \
   -s "$DIR/SHA256SUMS.sig" < "$DIR/SHA256SUMS" \
   || { echo "SIGNATURE CHECK FAILED: do not use these files." >&2; exit 1; }
 (cd "$DIR" && sha256sum --strict -c --ignore-missing SHA256SUMS) \

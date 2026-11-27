@@ -1,6 +1,6 @@
 # Development guide
 
-How to work on OpenMANET Universal day to day: where things are, how to change them, and how to test before you open a pull request. Building from scratch is in [`building.md`](building.md), contribution rules are in [`CONTRIBUTING.md`](../CONTRIBUTING.md), and upstream updates are in [`BRANCHING.md`](BRANCHING.md).
+How to work on OpenMANET x86-ARM day to day: where things are, how to change them, and how to test before you open a pull request. Building from scratch is in [`building.md`](building.md), contribution rules are in [`CONTRIBUTING.md`](../CONTRIBUTING.md), and upstream updates are in [`BRANCHING.md`](BRANCHING.md).
 
 ## Layout
 

@@ -18,7 +18,7 @@ cp "$ROOT/tools/sign-release.sh" "$ROOT/tools/verify-release.sh" "$T/repo/tools/
 ssh-keygen -q -t ed25519 -N '' -C test -f "$T/k"
 ssh-keygen -q -t ed25519 -N '' -C other -f "$T/k2"
 cp "$T/k.pub" "$T/repo/keys/omu-release-ed25519.pub"
-printf 'release@openmanet-universal namespaces="omu-release" %s\n' "$(cut -d' ' -f1,2 "$T/k.pub")" > "$T/repo/keys/allowed_signers"
+printf 'release@openmanet-x86-arm namespaces="omu-release" %s\n' "$(cut -d' ' -f1,2 "$T/k.pub")" > "$T/repo/keys/allowed_signers"
 echo image > "$T/rel/a.img.gz"; echo notes > "$T/rel/b.txt"
 (cd "$T/rel" && sha256sum a.img.gz b.txt > SHA256SUMS)
 S="$T/repo/tools/sign-release.sh"; V="$T/repo/tools/verify-release.sh"

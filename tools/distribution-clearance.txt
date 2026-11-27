@@ -1,4 +1,4 @@
-# OpenMANET Universal distribution clearance.
+# OpenMANET x86-ARM distribution clearance.
 #
 # One line per component whose redistribution in a binary release (firmware
 # images, or the corresponding-source tarball) depends on licence terms.

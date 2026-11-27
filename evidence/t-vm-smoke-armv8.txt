@@ -1,17 +1,17 @@
-== 2026-11-27T10:04:43Z smoke test of openmanet-universal-24.10-1.8.1-armsr-armv8-generic-squashfs-combined-efi.img.gz sha256 7f58a8ead5165ce53d26dd83292967abf2785b19ee4474957ec1a80b23978cb7
+== 2026-11-27T16:25:35Z smoke test of openmanet-x86-arm-24.10-1.8.1-armsr-armv8-generic-squashfs-combined-efi.img.gz sha256 25e71879347becd41f9967e8aa0c3b61a58f058997b96e243504e51dc2662c66
 PASS  boots to a root shell
-PASS  release identifies as OpenMANET Universal (not an upstream release)
-      OpenMANET Universal 24.10 1.8.1
+PASS  release identifies as OpenMANET x86-ARM (not an upstream release)
+      OpenMANET x86-ARM 24.10 1.8.1
 PASS  board id is omu,generic-armv8
       omu,generic-armv8
 PASS  openmanetd is running (starts ~90 s after boot)
-      4653
+      4629
 PASS  HaLow and mesh modules load
       
 PASS  Morse chip-reset guard enabled
       
 PASS  omu-halow-diag runs read-only
-      [0;0m/tmp/omu-halow-diag-20261127-100801.txt[m
+      [0;0m/tmp/omu-halow-diag-20261127-162853.txt[m
 PASS  Morse licence texts installed
       [0;0m/usr/share/licenses/mm8108-firmware/LICENSE[m
       [0;0m/usr/share/licenses/morse-board-config/LICENSE.morsemicro[m
@@ -23,7 +23,7 @@ PASS  GW16170 board file not shipped; omu-bcf reports it missing
         omu-bcf install --download     (fetches it from Gateworks)
         omu-bcf install <file>         (a copy you already have)
 PASS  openmanetd starts its alfred client (records: see tools/vm/mesh-test.sh)
-      Fri Nov 27 10:05:32 2026 daemon.info openmanetd[4653]: [32mINF[0m mgmt [1mAlfred Client Started[0m
+      Fri Nov 27 16:26:24 2026 daemon.info openmanetd[4629]: [32mINF[0m mgmt [1mAlfred Client Started[0m
 PASS  openmanetd reads alfred without client errors
       
 PASS  gpsd is not pointed at the serial console

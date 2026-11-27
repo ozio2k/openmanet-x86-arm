@@ -1,4 +1,4 @@
-# Building OpenMANET Universal
+# Building OpenMANET x86-ARM
 
 All builds run inside a rootless container, so the host only needs Podman. The same commands run locally and in CI.
 
@@ -11,8 +11,8 @@ All builds run inside a rootless container, so the host only needs Podman. The s
 ## Steps
 
 ```sh
-git clone -b omu/project https://github.com/ozio2k/firmware.git openmanet-universal
-cd openmanet-universal
+git clone -b omu/project https://github.com/ozio2k/openmanet-x86-arm.git openmanet-x86-arm
+cd openmanet-x86-arm
 tools/fetch-sources.sh      # clones the three forks (github.com/ozio2k/…; set OMU_GITHUB_OWNER for others) at the commits in omu.lock
 tools/omu-container.sh /work/tools/omu-build.sh generic-x86-64
 tools/omu-container.sh /work/tools/check-image.sh /work/fork/firmware/bin/targets/x86/64
@@ -40,7 +40,7 @@ tools/vm/smoke-test.sh fork/firmware/bin/targets/x86/64/*-squashfs-combined-efi.
 
 ## Reproducibility
 
-`tools/repro-test.sh <board> <target>` does two complete clean builds (`make clean`, then a full build) in the same tree and compares every artefact byte for byte with `tools/compare-builds.sh`. Result for this release (2026-11-27, `generic-x86-64`, `omu.lock` with firmware `11e1fdda`, packages `ab184151` and openmanetd `ac5463da`): **bit-identical**. The kernel, both combined images (`…-combined.img.gz` `948f48c9…`, `…-combined-efi.img.gz` `d0de62f2…`), the root filesystem and the manifest all match (`evidence/reproducibility-x86-64.txt`). ARMv8 has not had a reproducibility run.
+`tools/repro-test.sh <board> <target>` does two complete clean builds (`make clean`, then a full build) in the same tree and compares every artefact byte for byte with `tools/compare-builds.sh`. Result for this release (2026-11-27, `generic-x86-64`, `omu.lock` with firmware `8a3c3263`, packages `51acb69c` and openmanetd `9be26587`): **bit-identical**. The kernel, both combined images (`…-combined.img.gz` `5a85ceb0…`, `…-combined-efi.img.gz` `7c004cca…`), the root filesystem and the manifest all match (`evidence/reproducibility-x86-64.txt`). ARMv8 has not had a reproducibility run.
 
 Two sources of non-determinism in upstream were found and fixed for the generic boards (firmware commit `67c1c23`):
 - **LuCI cache token:** a random token from `/dev/urandom` in every web template, now derived from the package version and `SOURCE_DATE_EPOCH`;

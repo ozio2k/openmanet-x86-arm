@@ -1,4 +1,4 @@
-# OpenMANET Universal — Proposed Architecture
+# OpenMANET x86-ARM — Proposed Architecture
 
 Status: **proposal for review.** Nothing below has been implemented.
 

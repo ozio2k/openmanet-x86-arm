@@ -2,12 +2,12 @@
 
 None of these steps has been run.
 
-All builds happen in `~/openmanet-universal/`, with no system installs. Only steps marked ⛔ need explicit approval.
+All builds happen in `~/openmanet-x86-arm/`, with no system installs. Only steps marked ⛔ need explicit approval.
 
 ## 0. Workspace
 
 ```
-openmanet-universal/
+openmanet-x86-arm/
   upstream/            pristine clones (read-only reference; commits in UPSTREAM_AUDIT.md)
   upstream/thirdparty/ Morse driver/firmware at pinned tags
   fork/                (Phase 2) working branches: firmware, packages, openmanetd

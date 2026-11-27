@@ -18,7 +18,7 @@ Some problems belong to upstream OpenMANET, OpenWrt or Morse Micro rather than t
 
 ## Before you connect a node to a network
 
-OpenMANET Universal keeps upstream OpenMANET's defaults. They were designed for dedicated radio boxes, not computers on a shared network. On a fresh image:
+OpenMANET x86-ARM keeps upstream OpenMANET's defaults. They were designed for dedicated radio boxes, not computers on a shared network. On a fresh image:
 
 1. **root has no password.** SSH refuses an empty password, but the console and, until setup, the web UI do not. **Set a root password first** (`passwd` at the console).
 2. **The Ethernet port runs a DHCP server** on `10.41.254.1/16`. Plugged into an existing LAN, it competes with your router and can give your other devices unusable addresses. Use a separate network or a direct cable, or turn it off: `uci set dhcp.lan.ignore=1; uci commit dhcp; /etc/init.d/dnsmasq restart`.

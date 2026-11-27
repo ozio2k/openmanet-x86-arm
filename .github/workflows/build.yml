@@ -141,8 +141,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=$(sed -n 's/^OMU_VERSION=//p' omu.lock)
-          d=dist/openmanet-universal-$v
-          src=openmanet-universal-$v-sources.tar
+          d=dist/openmanet-x86-arm-$v
+          src=openmanet-x86-arm-$v-sources.tar
           # Release assets are limited to 2 GiB each: split the source tarball and
           # list the parts in SHA256SUMS instead of the whole file.
           if [ "$(stat -c %s "$d/$src")" -gt 2000000000 ]; then
@@ -151,11 +151,11 @@ jobs:
               && mv SHA256SUMS.new SHA256SUMS)
           fi
           # Release assets are flat, so ship LICENSES/ as one archive.
-          (cd "$d" && tar -cf "openmanet-universal-$v-LICENSES.tar" LICENSES && rm -r LICENSES \
-            && grep -v ' LICENSES/' SHA256SUMS > SHA256SUMS.new && sha256sum "openmanet-universal-$v-LICENSES.tar" >> SHA256SUMS.new \
+          (cd "$d" && tar -cf "openmanet-x86-arm-$v-LICENSES.tar" LICENSES && rm -r LICENSES \
+            && grep -v ' LICENSES/' SHA256SUMS > SHA256SUMS.new && sha256sum "openmanet-x86-arm-$v-LICENSES.tar" >> SHA256SUMS.new \
             && mv SHA256SUMS.new SHA256SUMS)
           (cd "$d" && sha256sum --strict --quiet -c SHA256SUMS)
-          gh release create "v$v" --draft --verify-tag --title "OpenMANET Universal $v" \
+          gh release create "v$v" --draft --verify-tag --title "OpenMANET x86-ARM $v" \
             --notes-file <(sed -n "/^## \[$v\]/,/^## \[/p" CHANGELOG.md | sed '$d') \
             $(find "$d" -maxdepth 1 -type f)
           echo "::notice::Draft created. A maintainer must verify it against a local build, sign SHA256SUMS with tools/sign-release.sh and upload SHA256SUMS.sig before publishing."

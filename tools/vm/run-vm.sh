@@ -1,5 +1,5 @@
 #!/bin/bash
-# Boot one OpenMANET Universal VM (UEFI) for testing: x86-64 by default,
+# Boot one OpenMANET x86-ARM VM (UEFI) for testing: x86-64 by default,
 # ARMv8 with OMU_VM_ARCH=aarch64 (QEMU virt machine). No host network:
 #  - eth0: QEMU user-net, restrict=on (no host or internet access), "lan"
 #  - eth1: loopback-only multicast L2 "mesh" segment shared by all test VMs

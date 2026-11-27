@@ -8,7 +8,7 @@
 # so only a complete, checked release gets a signature. Afterwards the
 # signature is verified against keys/allowed_signers.
 #
-# Usage: tools/sign-release.sh <release dir>     (e.g. dist/openmanet-universal-1.8.1-omu.1)
+# Usage: tools/sign-release.sh <release dir>     (e.g. dist/openmanet-x86-arm-1.8.1-omu.1)
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIR="${1:?usage: tools/sign-release.sh <release dir>}"

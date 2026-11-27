@@ -1,5 +1,5 @@
-== 2026-11-27T08:25:07Z govulncheck v1.10.0, binary mode
-image: generic-armv8, openmanetd sha256 400a3ff8d22474789340e357127299256e96d37a0e7f0cba10d9d1af7238ecc1
+== 2026-11-27T15:54:15Z govulncheck v1.10.0, binary mode
+image: generic-armv8, openmanetd sha256 e4f4fc75897e5bbc5f393c4b47743ebea57782d2c16c63738e03e41594551a0d
 usr/bin/openmanetd: go1.26.11
 	dep	golang.org/x/crypto	v0.59.0	h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
 	dep	golang.org/x/net	v0.63.0	h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=

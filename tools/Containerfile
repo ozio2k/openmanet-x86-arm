@@ -1,4 +1,4 @@
-# OpenMANET Universal build environment (rootless). Package list from
+# OpenMANET x86-ARM build environment (rootless). Package list from
 # OpenMANET firmware/README.md (tested upstream on Ubuntu 24.04), plus the
 # CGO libraries openmanetd needs for its own unit tests.
 # Base image pinned by digest (ubuntu:24.04 as used for the 1.8.1-omu.1 builds).

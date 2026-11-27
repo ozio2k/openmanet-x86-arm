@@ -1,6 +1,6 @@
 # Recovery
 
-OpenMANET Universal keeps its system on a read-only SquashFS partition and your settings in a separate overlay. Most problems can be fixed without reflashing.
+OpenMANET x86-ARM keeps its system on a read-only SquashFS partition and your settings in a separate overlay. Most problems can be fixed without reflashing.
 
 ## Lost the root password, or settings broke networking: failsafe mode
 
@@ -31,7 +31,7 @@ Write the image again as in [install.md](install.md#3-write-it-to-a-usb-stick). 
 
 The system can't overwrite its own running disk, so boot something else:
 - **Recommended:** a standard Linux live USB (any distribution). From it, write the image with `dd` as in [install.md](install.md#5-optional-install-to-the-internal-drive). If you made a backup, restore it with `dd` the same way.
-- **An OpenMANET Universal stick of the same version** has the same partition IDs as the internal drive. The system may then mount the internal drive's root instead of the stick's. Avoid it, or disconnect the internal drive if possible.
+- **An OpenMANET x86-ARM stick of the same version** has the same partition IDs as the internal drive. The system may then mount the internal drive's root instead of the stick's. Avoid it, or disconnect the internal drive if possible.
 
 ## The radio is "stuck" (`-110`, no interface)
 

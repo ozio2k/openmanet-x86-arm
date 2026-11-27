@@ -2,6 +2,9 @@
 
 Status: 2026-11-27. "OpenMANET Universal" is the **provisional** name. This review asks whether it is appropriate under upstream's branding and licensing. It is not legal advice, and no trademark-register search was done; do one before choosing a final name.
 
+> **Decision (2026-11-27):** the maintainer renamed the project from the provisional "OpenMANET Universal" to **OpenMANET x86-ARM** (`openmanet-x86-arm` for the repository, image files and signing identity), naming both supported architectures. The name still begins with "OpenMANET", the pattern the assessment below calls the riskiest; the disclaimers (recommendation 4) and the distinct image identity (recommendation 3, now `OpenMANET x86-ARM 24.10 1.8.1`) remain the mitigations. The review below is kept as written.
+
+
 ## Findings
 
 | Mark | Owner and policy | What we found | Effect on our name and docs |

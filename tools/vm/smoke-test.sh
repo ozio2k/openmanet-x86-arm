@@ -32,7 +32,7 @@ check() { # <description> <shell command run in the VM> [timeout seconds]
   echo "== $(date -u +%FT%TZ) smoke test of $(basename "$IMG_GZ") sha256 $(sha256sum < "$IMG_GZ" | cut -c1-64)"
   if python3 "$S" "$RUN/vm$N.sock" wait-boot $(( 300 * SLOW )) | grep -q BOOTED; then echo "PASS  boots to a root shell"; else echo "FAIL  boot"; exit 1; fi
   sleep $(( 45 * SLOW ))   # let procd start late services
-  check "release identifies as OpenMANET Universal (not an upstream release)" ". /etc/openwrt_release; echo \$DISTRIB_DESCRIPTION; echo \$DISTRIB_DESCRIPTION | grep -q '^OpenMANET Universal 24.10 1.8.1'"
+  check "release identifies as OpenMANET x86-ARM (not an upstream release)" ". /etc/openwrt_release; echo \$DISTRIB_DESCRIPTION; echo \$DISTRIB_DESCRIPTION | grep -q '^OpenMANET x86-ARM 24.10 1.8.1'"
   check "board id is $BOARD" "jsonfilter -i /etc/board.json -e @.model.id | grep -x $BOARD"
   check "openmanetd is running (starts ~90 s after boot)" "for i in \$(seq $(( 24 * SLOW ))); do pidof openmanetd && exit 0; sleep 5; done; exit 1" 150
   check "HaLow and mesh modules load" "lsmod | grep -E '^(morse|dot11ah|batman_adv) ' | awk '{print \$1}' | sort | tr '\\n' ' ' | grep -q 'batman_adv dot11ah morse'"

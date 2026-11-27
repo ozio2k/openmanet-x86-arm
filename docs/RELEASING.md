@@ -4,25 +4,25 @@
 
 `<upstream OpenMANET version>-omu.<n>`, for example `1.8.1-omu.1`:
 - The first part is the upstream OpenMANET release the forks are based on, so users can tell which upstream features and fixes they have.
-- `omu.<n>` counts OpenMANET Universal releases on that base, starting at 1.
+- `omu.<n>` counts OpenMANET x86-ARM releases on that base, starting at 1.
 - Git tags add a `v`: `v1.8.1-omu.1`.
 
 The version lives in one place, `OMU_VERSION` in [`omu.lock`](../omu.lock). The images' own `/etc/openwrt_release` still reports the upstream `OpenMANET 24.10 1.8.1` string; the release file names carry the full version.
 
 ## What a release contains
 
-`tools/release.sh` produces `dist/openmanet-universal-<version>/`:
+`tools/release.sh` produces `dist/openmanet-x86-arm-<version>/`:
 
 | File | Content |
 |---|---|
-| `openmanet-universal-<v>-generic-x86-64-squashfs-combined.img.gz` | x86-64, legacy BIOS |
-| `openmanet-universal-<v>-generic-x86-64-squashfs-combined-efi.img.gz` | x86-64, UEFI (also boots legacy BIOS) |
-| `openmanet-universal-<v>-generic-armv8-squashfs-combined-efi.img.gz` | ARMv8, UEFI |
+| `openmanet-x86-arm-<v>-generic-x86-64-squashfs-combined.img.gz` | x86-64, legacy BIOS |
+| `openmanet-x86-arm-<v>-generic-x86-64-squashfs-combined-efi.img.gz` | x86-64, UEFI (also boots legacy BIOS) |
+| `openmanet-x86-arm-<v>-generic-armv8-squashfs-combined-efi.img.gz` | ARMv8, UEFI |
 | `*.manifest` | Every package and version in each image |
 | `*-config.buildinfo`, `*-feeds.buildinfo`, `*-version.buildinfo` | The exact build configuration |
 | `SOURCES.txt` | Commit of this repository and of every fork and feed |
 | `LICENSES/` (on GitHub: `…-LICENSES.tar`, because release assets are flat) | GPL-3.0, OpenWrt `COPYING`, the Morse Micro licence and `WHENCE.md`, linux-firmware's `WHENCE` and vendor licences, the mt76, ath11k-firmware and wireless-regdb licences, `NOTICE.md` |
-| `openmanet-universal-<v>-sources.tar` (split into `.partNN` above 2 GB) | Corresponding source: `git archive` of every pinned fork and this repository, plus the OpenWrt `dl/` directory |
+| `openmanet-x86-arm-<v>-sources.tar` (split into `.partNN` above 2 GB) | Corresponding source: `git archive` of every pinned fork and this repository, plus the OpenWrt `dl/` directory |
 | `SHA256SUMS` | SHA-256 of every file above |
 | `SHA256SUMS.sig` | OpenSSH signature of `SHA256SUMS` by the release key (namespace `omu-release`), added by a maintainer |
 
@@ -57,7 +57,7 @@ Why OpenSSH signatures: they need nothing beyond OpenSSH 8.1+, which is already 
 
 The private key never leaves the maintainer's machine: not in the repository, not in CI, not in GitHub secrets. That is why CI makes only an unsigned draft. `.gitignore` refuses private-key file names, and CI fails if anything other than public keys appears in `keys/`. The workflow is tested on every CI run with throwaway keys (`tools/test-signing.sh`).
 
-**Status:** the tooling is ready, but **no permanent release key has been created**. Creating one (`tools/new-signing-key.sh`) is a maintainer decision; do it after the project name is final, because the identity label `release@openmanet-universal` contains the name.
+**Status:** the permanent release key was created on 2026-11-27 (fingerprint `SHA256:xpVo7JkYADy2sL5D8xScbq23A53l1K8C28nGFQ+Bm9k`); its public half is in [`keys/`](../keys/README.md). Its identity label `release@openmanet-x86-arm` contains the provisional project name; if the name changes, keep the key and the label, or announce a new key through a signed notice.
 
 ## Package signing key
 

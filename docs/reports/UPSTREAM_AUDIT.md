@@ -1,6 +1,6 @@
-# OpenMANET Universal — Upstream Source Audit (Phase 1)
+# OpenMANET x86-ARM — Upstream Source Audit (Phase 1)
 
-Audit date: 2026-11-25. All work was read-only: sources were cloned into `~/openmanet-universal/upstream/`. One compile-only test was run in `~/openmanet-universal/build-tests/`; nothing was installed or loaded.
+Audit date: 2026-11-25. All work was read-only: sources were cloned into `~/openmanet-x86-arm/upstream/`. One compile-only test was run in `~/openmanet-x86-arm/build-tests/`; nothing was installed or loaded.
 
 **Evidence tags used throughout these documents**
 - **[V]** Verified: I read it in the source tree at the commit below, or I observed it in a command result.

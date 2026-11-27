@@ -1,4 +1,4 @@
-# Contributing to OpenMANET Universal
+# Contributing to OpenMANET x86-ARM
 
 Thanks for helping. This project adapts OpenMANET to generic computers, so most changes touch one of four places. Put each change in the right one:
 

@@ -12,7 +12,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 KEY="${OMU_SIGNING_KEY:-${XDG_CONFIG_HOME:-$HOME/.config}/omu-release/omu-release-ed25519}"
-PRINCIPAL=release@openmanet-universal
+PRINCIPAL=release@openmanet-x86-arm
 NAMESPACE=omu-release
 
 [ -e "$KEY" ] && { echo "Refusing: $KEY already exists. Delete it yourself if you really mean to replace it." >&2; exit 1; }
@@ -20,7 +20,7 @@ NAMESPACE=omu-release
 
 ( umask 077; mkdir -p "$(dirname "$KEY")" )
 echo "Choose a strong passphrase. You need it for every release, and it cannot be recovered."
-ssh-keygen -q -t ed25519 -a 100 -C "OpenMANET Universal release signing key" -f "$KEY"
+ssh-keygen -q -t ed25519 -a 100 -C "OpenMANET x86-ARM release signing key" -f "$KEY"
 chmod 600 "$KEY"
 
 mkdir -p "$ROOT/keys"

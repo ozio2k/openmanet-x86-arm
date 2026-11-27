@@ -1,6 +1,6 @@
 # AI development disclosure
 
-OpenMANET Universal was developed with substantial help from an AI coding assistant. This document says what it did, what people did, and how the results were checked, so users and reviewers can weigh the work accordingly.
+OpenMANET x86-ARM was developed with substantial help from an AI coding assistant. This document says what it did, what people did, and how the results were checked, so users and reviewers can weigh the work accordingly.
 
 ## Tools
 

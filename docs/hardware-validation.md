@@ -27,7 +27,7 @@ Both scripts are read-only: they watch and report but change no settings. Their 
 **Question:** does the GW16170 stay on the USB bus for 30 minutes, and do any USB drops (test T-HW-5) go away when the radio has its own power supply?
 
 **Hardware:**
-- An x86-64 PC running OpenMANET Universal, from its internal drive or a USB stick.
+- An x86-64 PC running OpenMANET x86-ARM, from its internal drive or a USB stick.
 - A GW16170 with its USB adapter and cable.
 - A **powered** USB 2.0 hub with its own mains adapter rated at least 2 A. Prefer a hub that does not back-feed power into the host port; reputable hubs say so, and cheap ones often do back-feed.
 - An antenna on the radio.
@@ -60,10 +60,10 @@ Both scripts are read-only: they watch and report but change no settings. Their 
 
 ## HW-MESH: two-node HaLow mesh
 
-**Question:** does an OpenMANET Universal node form a working HaLow mesh with a stock upstream OpenMANET node? This covers T-INT-1 (802.11s link), T-INT-2 (batman-adv), T-INT-3 (alfred data) and T-HW-5 (stability under load).
+**Question:** does an OpenMANET x86-ARM node form a working HaLow mesh with a stock upstream OpenMANET node? This covers T-INT-1 (802.11s link), T-INT-2 (batman-adv), T-INT-3 (alfred data) and T-HW-5 (stability under load).
 
 **Hardware:**
-- **Node A:** an x86-64 PC with OpenMANET Universal and the GW16170, run only after HW-USB-1 passes.
+- **Node A:** an x86-64 PC with OpenMANET x86-ARM and the GW16170, run only after HW-USB-1 passes.
 - **Node B:** a node running **upstream** OpenMANET 1.8.1 (for example a Raspberry Pi with a HaLow HAT).
 - Antennas on both. Place the nodes 2–5 m apart for the first run.
 
