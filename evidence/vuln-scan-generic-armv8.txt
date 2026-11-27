@@ -1,4 +1,4 @@
-== 2026-11-27T15:54:15Z govulncheck v1.10.0, binary mode
+== 2026-11-27T17:00:21Z govulncheck v1.10.0, binary mode
 image: generic-armv8, openmanetd sha256 e4f4fc75897e5bbc5f393c4b47743ebea57782d2c16c63738e03e41594551a0d
 usr/bin/openmanetd: go1.26.11
 	dep	golang.org/x/crypto	v0.59.0	h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=

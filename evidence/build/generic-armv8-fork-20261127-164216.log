@@ -4274,3 +4274,23 @@ make[2]: Leaving directory '/work/fork/firmware/scripts/config'
  make[3] -C feeds/openmanet/luci/luci-app-ekhwizards compile
  make[3] -C feeds/luci/applications/luci-app-dockerman compile
  make[3] -C feeds/packages/utils/dockerd compile
+ make[3] -C feeds/packages/libs/libgpiod compile
+ make[3] -C feeds/packages/lang/python/numpy compile
+ make[3] -C feeds/packages/utils/i2c-tools compile
+ make[3] -C feeds/morse/hardware/morse-bundle compile
+ make[3] -C feeds/openmanet/morse-micro/openmanet-morse-stack compile
+ make[3] -C feeds/openmanet/lang/python/python-pyrtlsdr compile
+ make[3] -C feeds/openmanet/utils/halow-scanner compile
+ make[2] package/install
+ make[2] target/install
+ make[3] -C target/linux install
+ make[2] package/index
+ make[2] json_overview_image_info
+ make[2] checksum
+== images
+bin/targets/armsr/armv8/openmanet-x86-arm-24.10-1.8.1-armsr-armv8-generic-squashfs-combined-efi.img.gz
+bin/targets/armsr/armv8/openmanet-x86-arm-24.10-1.8.1-armsr-armv8-generic-squashfs-rootfs.img.gz
+bin/targets/armsr/armv8/openmanet-x86-arm-24.10-1.8.1-armsr-armv8-generic.manifest
+bin/targets/armsr/armv8/packages/Packages.manifest
+bin/targets/armsr/armv8/sha256sums
+== copied to images/build/generic-armv8

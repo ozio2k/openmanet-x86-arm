@@ -1,11 +1,11 @@
-== 2026-11-27T16:29:00Z T-VM-2 mesh test of openmanet-x86-arm-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz sha256 7c004cca1185af85da2191f0390877c5ea124bfcd900eb992d7501bc41c3a618
+== 2026-11-27T17:35:07Z T-VM-2 mesh test of openmanet-x86-arm-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz sha256 09bd363997ed2be75855169944218bf7e0bd8efab045227fb975e93ba40cb0d0
 ===== vm1
 br-ahwlan        UP             10.99.0.1/24 
-Fri Nov 27 16:30:04 2026 daemon.notice netifd: Interface 'ahwlan' is setting up now
-Fri Nov 27 16:30:04 2026 daemon.notice netifd: Interface 'ahwlan' is now up
-Fri Nov 27 16:30:04 2026 daemon.notice netifd: Interface 'ahwlan' has link connectivity
-Fri Nov 27 16:30:05 2026 daemon.info openmanetd[4344]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:45000->[::1]:2947: use of closed network connection"[0m[0m
-Fri Nov 27 16:30:12 2026 daemon.info openmanetd[6095]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:36250->[::1]:2947: use of closed network connection"[0m[0m
+Fri Nov 27 17:36:11 2026 daemon.notice netifd: Interface 'ahwlan' is setting up now
+Fri Nov 27 17:36:11 2026 daemon.notice netifd: Interface 'ahwlan' is now up
+Fri Nov 27 17:36:11 2026 daemon.notice netifd: Interface 'ahwlan' has link connectivity
+Fri Nov 27 17:36:12 2026 daemon.info openmanetd[4341]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:52222->[::1]:2947: use of closed network connection"[0m[0m
+Fri Nov 27 17:36:19 2026 daemon.info openmanetd[6072]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:32852->[::1]:2947: use of closed network connection"[0m[0m
 batman neighbours: 2
 3 packets transmitted, 3 packets received, 0% packet loss
 3 packets transmitted, 3 packets received, 0% packet loss
@@ -17,11 +17,11 @@ alfred type 103 records: 3
 alfred client errors: 0
 ===== vm2
 br-ahwlan        UP             10.99.0.2/24 
-Fri Nov 27 16:30:16 2026 daemon.notice netifd: Interface 'ahwlan' is setting up now
-Fri Nov 27 16:30:16 2026 daemon.notice netifd: Interface 'ahwlan' is now up
-Fri Nov 27 16:30:16 2026 daemon.notice netifd: Interface 'ahwlan' has link connectivity
-Fri Nov 27 16:30:17 2026 daemon.info openmanetd[4366]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:60778->[::1]:2947: use of closed network connection"[0m[0m
-Fri Nov 27 16:30:24 2026 daemon.info openmanetd[6326]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:58622->[::1]:2947: use of closed network connection"[0m[0m
+Fri Nov 27 17:36:23 2026 daemon.notice netifd: Interface 'ahwlan' is setting up now
+Fri Nov 27 17:36:23 2026 daemon.notice netifd: Interface 'ahwlan' is now up
+Fri Nov 27 17:36:23 2026 daemon.notice netifd: Interface 'ahwlan' has link connectivity
+Fri Nov 27 17:36:24 2026 daemon.info openmanetd[4334]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:53996->[::1]:2947: use of closed network connection"[0m[0m
+Fri Nov 27 17:36:31 2026 daemon.info openmanetd[6238]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:33186->[::1]:2947: use of closed network connection"[0m[0m
 batman neighbours: 2
 3 packets transmitted, 3 packets received, 0% packet loss
 3 packets transmitted, 3 packets received, 0% packet loss
@@ -33,11 +33,11 @@ alfred type 103 records: 3
 alfred client errors: 0
 ===== vm3
 br-ahwlan        UP             10.99.0.3/24 
-Fri Nov 27 16:30:28 2026 daemon.notice netifd: Interface 'ahwlan' is setting up now
-Fri Nov 27 16:30:28 2026 daemon.notice netifd: Interface 'ahwlan' is now up
-Fri Nov 27 16:30:28 2026 daemon.notice netifd: Interface 'ahwlan' has link connectivity
-Fri Nov 27 16:30:29 2026 daemon.info openmanetd[4362]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:37898->[::1]:2947: use of closed network connection"[0m[0m
-Fri Nov 27 16:30:36 2026 daemon.info openmanetd[6331]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:53780->[::1]:2947: use of closed network connection"[0m[0m
+Fri Nov 27 17:36:35 2026 daemon.notice netifd: Interface 'ahwlan' is setting up now
+Fri Nov 27 17:36:35 2026 daemon.notice netifd: Interface 'ahwlan' is now up
+Fri Nov 27 17:36:35 2026 daemon.notice netifd: Interface 'ahwlan' has link connectivity
+Fri Nov 27 17:36:36 2026 daemon.info openmanetd[4383]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:43484->[::1]:2947: use of closed network connection"[0m[0m
+Fri Nov 27 17:36:42 2026 daemon.info openmanetd[6281]: [31mERR[0m gps [1mError reading from GPSD[0m [36merror=[0m[31m[1m"read tcp [::1]:35250->[::1]:2947: use of closed network connection"[0m[0m
 batman neighbours: 2
 3 packets transmitted, 3 packets received, 0% packet loss
 3 packets transmitted, 3 packets received, 0% packet loss
