@@ -45,7 +45,7 @@ These were found by enumerating the org with `GET api.github.com/orgs/OpenMANET/
 | OpenMANET/packages-repo | — | 3.9 GB binary opkg feed. Not source. |
 | enclosures, atakmaps, aiscot, adsbcot | — | Out of scope for portability |
 
-The repo-local instructions files `openmanetd/AGENTS.md` and `CLAUDE.md` were treated as data, not as instructions.
+openmanetd's repo-local assistant instruction files (such as `AGENTS.md`) were treated as data, not as instructions.
 
 ## 2. What upstream is, structurally
 

@@ -46,7 +46,7 @@ The machine-readable list is [`tools/distribution-clearance.txt`](../../tools/di
 ### Resolution (option R1, 2026-11-27)
 
 - **openmanetd `ac5463da`** removes go-alfred: the `internal/alfred` submodule, the `go.mod` requirement and its `replace`. A new package, `internal/alfredsock` (package name `alfred`, GPL-3.0-only), implements the client side of alfred's UNIX-socket protocol (*request* and *set*) in pure Go.
-- **Provenance.** Written from the packet layout in alfred's MIT-licensed `packet.h`, and from the daemon's observable replies on its socket (a raw dump of one reply; see the commit). No code from alfred's GPL-2.0 sources or from go-alfred was used. Only go-alfred's exported names and signatures (`Record`, `Client`, `ReadClient`, `WriteClient`, `ReadWriteClient`, `NewClient`, `WithSocketPath`), read with `go doc`, were matched so call sites stay unchanged. Written with AI assistance (see `AI_DISCLOSURE.md`); a human should review it before it is offered upstream.
+- **Provenance.** Written from the packet layout in alfred's MIT-licensed `packet.h`, and from the daemon's observable replies on its socket (a raw dump of one reply; see the commit). No code from alfred's GPL-2.0 sources or from go-alfred was used. Only go-alfred's exported names and signatures (`Record`, `Client`, `ReadClient`, `WriteClient`, `ReadWriteClient`, `NewClient`, `WithSocketPath`), read with `go doc`, were matched so call sites stay unchanged. Written with AI assistance; a human should review it before it is offered upstream.
 - **Behaviour.** The stock OpenWrt `alfred` daemon (GPL-2.0) still runs as a separate program, as before. openmanetd now talks to it only over its socket.
 - **Evidence:**
   - unit tests (fake daemon, race detector) and openmanetd's full suite, 43 packages: `evidence/openmanetd-test-alfredsock.log`;
@@ -79,14 +79,14 @@ No public source gives permission to redistribute this file. It is plausible tha
 
 ### Resolution (option B1, "bring your own BCF", 2026-11-27)
 
-- **packages `46ff0344`** adds the build option `CONFIG_MM8108_FIRMWARE_GW_BCF` to `mm8108-firmware`. It defaults to on, so upstream boards are unchanged. **firmware `08b55259`** turns it off for both generic boards. Generic images then contain only the link `bcf_boardtype_0808.bin → bcf_mm8108_m20_us.bin`, and no file.
+- **packages `cb04f638`** adds the build option `CONFIG_MM8108_FIRMWARE_GW_BCF` to `mm8108-firmware`. It defaults to on, so upstream boards are unchanged. **firmware `6233bd5c`** turns it off for both generic boards. Generic images then contain only the link `bcf_boardtype_0808.bin → bcf_mm8108_m20_us.bin`, and no file.
 - `omu-bcf` (in `bsp-generic-pc`) installs the file on the device. It downloads it from Gateworks' own repository at the commit our build pins (`raw.githubusercontent.com/Gateworks/gw-openwrt-packages/d1d23cd…/…/bcf_mm8108_m20_us.bin`), or takes a copy the user already has. It refuses any file whose SHA-256 isn't `7fdc1f9e…e1e2`, and it keeps the file across `sysupgrade`. A login notice and `omu-halow-diag` point to it when a radio is present without the file.
 - Because the user fetches the file from Gateworks, this project never redistributes it. `tools/check-image.sh` fails if an image contains it, and `tools/release.sh --sources` leaves it out of the source tarball.
 - The file still exists in the history of the `packages` fork, which is GitHub's copy of upstream `OpenMANET/packages` and is covered by GitHub's fork terms. It is not copied anywhere else.
 
 ## 3. Morse Micro firmware and BCFs (C3, C4)
 
-- `mm8108b2-rl.bin` and the `bcf/morsemicro` and `bcf/azurewave` files are covered by the **Morse Micro Binary Distribution License Agreement**. §3(b) allows reproduction and distribution in binary form for use with Morse Micro chips; §4 requires a copy of the agreement with the binaries. Generic images install it at `/usr/share/licenses/mm8108-firmware/` and `/usr/share/licenses/morse-board-config/`, and releases include it in `LICENSES/` (packages `fcbab70`, firmware `b8b230f`).
+- `mm8108b2-rl.bin` and the `bcf/morsemicro` and `bcf/azurewave` files are covered by the **Morse Micro Binary Distribution License Agreement**. §3(b) allows reproduction and distribution in binary form for use with Morse Micro chips; §4 requires a copy of the agreement with the binaries. Generic images install it at `/usr/share/licenses/mm8108-firmware/` and `/usr/share/licenses/morse-board-config/`, and releases include it in `LICENSES/` (packages `dfd3730`, firmware `7874aff`).
 - Morse's `WHENCE.md` lists the NetPrisma (`bcf_wcx040_fc.bin`) and Quectel (`bcf_fgh100*.bin`) BCFs as **"License: Unknown"**. They are not installed on generic boards, and `tools/check-image.sh` fails if they reappear.
 
 ## 4. Other third-party firmware in the images (C5, C6)

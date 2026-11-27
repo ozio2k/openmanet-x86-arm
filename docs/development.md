@@ -63,7 +63,7 @@ Incremental builds are fine while you iterate, but they leave stale package meta
 
 ## Updating a dependency pin
 
-- **openmanetd:** commit in the fork. Set `PKG_SOURCE_VERSION` in `packages/openmanetd/Makefile`, then download the source twice with `PKG_MIRROR_HASH=skip` and check that the two tarballs hash the same (see the packages commit `057bb1e` for the method). Put that hash in `PKG_MIRROR_HASH`.
+- **openmanetd:** commit in the fork. Set `PKG_SOURCE_VERSION` in `packages/openmanetd/Makefile`, then download the source twice with `PKG_MIRROR_HASH=skip` and check that the two tarballs hash the same (see the packages commit `69d8899` for the method). Put that hash in `PKG_MIRROR_HASH`.
 - **Go toolchain:** `packages/lang/golang/golang1.26/Makefile`: `GO_VERSION_PATCH`, and `PKG_HASH` from <https://go.dev/dl/?mode=json>. Raise the `go` line in openmanetd's `go.mod` to the same version, so an older toolchain refuses to build it.
 - **Go modules:** `go get <module>@<version> && go mod tidy` in the fork. Then run `vuln-scan.sh --source`.
 

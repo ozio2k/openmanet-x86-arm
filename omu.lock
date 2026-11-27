@@ -7,6 +7,6 @@
 # Format: <name> <fork-commit> <upstream-repo> <upstream-base-commit> <upstream-ref>
 # The fork repository is "$OMU_GIT_BASE/<name>.git" (see tools/fetch-sources.sh).
 OMU_VERSION=1.8.1-omu.1
-firmware   8a3c326377da7b05b6235e34f0d5c780b46f507f https://github.com/OpenMANET/firmware.git   641b69d121622298f90d55547d4c5c00b7614ba9 1.8.1
-packages   51acb69c752891a6bb67225907df594a301b4682 https://github.com/OpenMANET/packages.git   22fef8b2ec3346ba2857dd06de438931cf49dd66 24.10
+firmware   db211e7c7933469764b29cbe7277abd41159a3ea https://github.com/OpenMANET/firmware.git   641b69d121622298f90d55547d4c5c00b7614ba9 1.8.1
+packages   b7bcab64ac9ef31b8b5d37d16a488a1c89b6c44a https://github.com/OpenMANET/packages.git   22fef8b2ec3346ba2857dd06de438931cf49dd66 24.10
 openmanetd 9be265874c5c32989ad953b214b775de06c1c58e https://github.com/OpenMANET/openmanetd.git dc2e0bd356e037012acd5d11f6283b026ddfde0f main

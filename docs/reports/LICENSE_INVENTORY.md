@@ -37,8 +37,8 @@ Tags: **[V]** read from the licence file or header, **[A]** assumption.
 
 | Item | Finding | Status in OpenMANET x86-ARM |
 |---|---|---|
-| Morse SLA §4 (copy of the agreement must accompany the firmware) | Upstream images ship `mm8108b2-rl.bin` and about 26 BCFs with **no licence text** [V, image root filesystem] | **Fixed:** `/usr/share/licenses/mm8108-firmware/` and `/usr/share/licenses/morse-board-config/` (packages `fcbab70`, firmware `b8b230f`); checked by `tools/check-image.sh` |
-| NetPrisma and Quectel BCFs (`bcf_wcx040_fc.bin`, `bcf_fgh100*.bin`) | morse-firmware `WHENCE.md` says **"License: Unknown"** [V] | **Fixed for generic boards:** no longer installed (firmware `b8b230f`). Upstream Pi images still ship them. |
+| Morse SLA §4 (copy of the agreement must accompany the firmware) | Upstream images ship `mm8108b2-rl.bin` and about 26 BCFs with **no licence text** [V, image root filesystem] | **Fixed:** `/usr/share/licenses/mm8108-firmware/` and `/usr/share/licenses/morse-board-config/` (packages `dfd3730`, firmware `7874aff`); checked by `tools/check-image.sh` |
+| NetPrisma and Quectel BCFs (`bcf_wcx040_fc.bin`, `bcf_fgh100*.bin`) | morse-firmware `WHENCE.md` says **"License: Unknown"** [V] | **Fixed for generic boards:** no longer installed (firmware `7874aff`). Upstream Pi images still ship them. |
 | GW16170 BCF `bcf_mm8108_m20_us.bin` | **Byte-identical** (sha256 `7fdc1f9e…e1e2`) to the copy Gateworks publishes in its own feed (`Gateworks/gw-openwrt-packages`, commit `d1d23cd`, by a Gateworks engineer) [V]. Provenance: Gateworks. No licence is stated next to either copy. | ⚠ **Open.** Redistributed as upstream and Gateworks do; explicit terms not obtained. |
 | go-alfred (no licence) embedding GPL-2.0 alfred into GPL-3.0 openmanetd | Unchanged from Phase 1 | ⚠ **Open.** This affects every openmanetd binary, upstream's included. |
 | Our own files | Board configs, scripts and patches in the forks: SPDX `GPL-2.0-only` for BSP and driver-patch files, matching the surrounding packages; repository tooling `GPL-3.0-only` | Done |

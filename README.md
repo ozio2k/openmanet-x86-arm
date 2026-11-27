@@ -71,11 +71,10 @@ This branch (`omu/project` of the [`ozio2k/openmanet-x86-arm`](https://github.co
 
 The complete list of changes is in [`docs/MODIFICATIONS.md`](docs/MODIFICATIONS.md). Branching and upstream updates are described in [`docs/BRANCHING.md`](docs/BRANCHING.md), versioning and releases in [`docs/RELEASING.md`](docs/RELEASING.md), and how improvements go back to OpenMANET in [`docs/UPSTREAM_CONTRIBUTION.md`](docs/UPSTREAM_CONTRIBUTION.md).
 
-## Contributing, security and AI disclosure
+## Contributing and security
 
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): how to propose changes, and the rules for test evidence.
 - [`SECURITY.md`](SECURITY.md): how to report a vulnerability, and the known issues in the defaults.
-- [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md): this project was developed with substantial help from an AI coding assistant. That file says what it did, what humans did, and how the work was checked.
 
 ## Licence
 

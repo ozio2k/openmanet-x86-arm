@@ -38,7 +38,7 @@ The project was renamed from the provisional "OpenMANET Universal" to **OpenMANE
   - Firmware builds for both boards, with image policy checks, a binary `govulncheck` of the shipped openmanetd and QEMU smoke tests for x86-64 and ARMv8. Only text evidence is uploaded; images only when distribution is cleared.
   - Weekly reproducibility check on two independent runners per board.
   - A draft-release workflow, gated on distribution clearance.
-- Documentation: installation, hardware, hardware validation, recovery, troubleshooting, building, development, branching, releasing, upstream contribution, security, contributing, AI disclosure, and the audit reports (including licence clearance and the name review).
+- Documentation: installation, hardware, hardware validation, recovery, troubleshooting, building, development, branching, releasing, upstream contribution, security, contributing, and the audit reports (including licence clearance and the name review).
 
 ### Changed
 

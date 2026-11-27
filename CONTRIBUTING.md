@@ -37,7 +37,7 @@ If a change would help every OpenMANET user, not just generic-PC users, offer it
 
 ## Commit messages
 
-- **openmanetd fork:** follow upstream's rules (`.claude/skills/commit/SKILL.md` in that repository):
+- **openmanetd fork:** follow upstream's commit rules:
   - Conventional Commits (`feat(board): …`, `fix(api): …`);
   - imperative, lowercase subject, at most 72 characters;
   - **no attribution trailers.** That keeps commits acceptable upstream.
@@ -47,7 +47,7 @@ If a change would help every OpenMANET user, not just generic-PC users, offer it
 
 ## AI-assisted contributions
 
-AI coding assistants are allowed here, and this project itself was built with one (see [`AI_DISCLOSURE.md`](AI_DISCLOSURE.md)). If you use one:
+AI coding assistants are allowed here, and this project itself was built with one. If you use one:
 
 - **You are the author and you are responsible.** Read, understand and test everything before you submit it. "The AI wrote it" is not a review.
 - **Say so in the pull request description:** which tool, and roughly what it produced.
