@@ -1,0 +1,17 @@
+PASS  sha256sums match the files
+PASS  licence text present: /usr/share/licenses/mm8108-firmware/LICENSE
+PASS  licence text present: /usr/share/licenses/mm8108-firmware/WHENCE.md
+PASS  licence text present: /usr/share/licenses/morse-board-config/LICENSE.morsemicro
+PASS  licence text present: /usr/share/licenses/morse-board-config/WHENCE.md
+PASS  no BCFs with unknown licence
+PASS  no firmware with unmeetable licence terms (edgeport)
+PASS  present: /lib/firmware/morse/mm8108b2-rl.bin
+PASS  present: /lib/firmware/morse/bcf_mm8108_m20_us.bin
+PASS  present: /usr/sbin/omu-halow-diag
+PASS  present: /etc/board.d/99_omu_board_id
+PASS  present: /etc/init.d/omu-morse-fix
+PASS  present: /usr/bin/openmanetd
+PASS  morse.ko carries the USB timeout hint
+PASS  no private keys in rootfs
+PASS  no /home/<user>/ build paths in rootfs
+RESULT: all image checks passed

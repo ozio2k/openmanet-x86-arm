@@ -1,0 +1,14 @@
+aarch64
+6.6.138
+DISTRIB_DESCRIPTION='OpenMANET 24.10 1.8.1'
+omu,generic-armv8
+batman_adv            208896  0 
+dot11ah                86016  1 morse
+mac80211              667648 17 ath9k,rt
+morse                 413696  0 
+4703 /usr/bin/openmanetd
+4634 /usr/sbin/alfred
+S08omu-morse-fix
+tcp        0      0 :::8081                 :::*                    LISTEN      
+tcp        0      0 :::8080                 :::*                    LISTEN      
+tcp        0      0 :::8087                 :::*                    LISTEN      

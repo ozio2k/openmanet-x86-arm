@@ -1,0 +1,72 @@
+go version go1.26.3 linux/amd64
+c840c977a95562fdf7ce19be1741077745f25b50
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/blos/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/blos/v1/blosv1connect	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/common/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/comms/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/comms/v1/commsv1connect	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/dashboard/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/dashboard/v1/dashboardv1connect	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/gnss/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/gnss/v1/gnssv1connect	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/logs/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/logs/v1/logsv1connect	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/mesh_join/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/mesh_join/v1/mesh_joinv1connect	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/mesh_topology/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/mesh_topology/v1/mesh_topologyv1connect	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/network/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/network_interface/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/network_interface/v1/network_interfacev1connect	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/service/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/service/v1/servicev1connect	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/setup/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/setup/v1/setupv1connect	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/sysupgrade/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/sysupgrade/v1/sysupgradev1connect	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/wifi_config/v1	[no test files]
+?   	github.com/openmanet/openmanetd/internal/api/openmanet/wifi_config/v1/wifi_configv1connect	[no test files]
+ok  	github.com/openmanet/openmanetd/internal/auth	(cached)
+ok  	github.com/openmanet/openmanetd/internal/batman-adv	(cached)
+ok  	github.com/openmanet/openmanetd/internal/blos	(cached)
+ok  	github.com/openmanet/openmanetd/internal/bridge	(cached)
+ok  	github.com/openmanet/openmanetd/internal/camera	(cached)
+ok  	github.com/openmanet/openmanetd/internal/comms	3.927s
+ok  	github.com/openmanet/openmanetd/internal/comms/announce	(cached)
+ok  	github.com/openmanet/openmanetd/internal/comms/audio	(cached)
+ok  	github.com/openmanet/openmanetd/internal/comms/audiopool	(cached)
+ok  	github.com/openmanet/openmanetd/internal/comms/codec	(cached)
+ok  	github.com/openmanet/openmanetd/internal/comms/control	5.231s
+ok  	github.com/openmanet/openmanetd/internal/comms/control/alsa	0.010s
+ok  	github.com/openmanet/openmanetd/internal/comms/device	(cached)
+ok  	github.com/openmanet/openmanetd/internal/comms/gpio	(cached)
+ok  	github.com/openmanet/openmanetd/internal/comms/rtp	(cached)
+ok  	github.com/openmanet/openmanetd/internal/comms/talkgroup	(cached)
+ok  	github.com/openmanet/openmanetd/internal/comms/webaudio	(cached)
+ok  	github.com/openmanet/openmanetd/internal/config	(cached)
+ok  	github.com/openmanet/openmanetd/internal/database	(cached)
+ok  	github.com/openmanet/openmanetd/internal/database/models	(cached)
+ok  	github.com/openmanet/openmanetd/internal/firewall	(cached)
+ok  	github.com/openmanet/openmanetd/internal/frontend	(cached)
+ok  	github.com/openmanet/openmanetd/internal/gpsd	(cached)
+ok  	github.com/openmanet/openmanetd/internal/instrumentation	(cached)
+ok  	github.com/openmanet/openmanetd/internal/iwinfo	(cached)
+ok  	github.com/openmanet/openmanetd/internal/logs	(cached)
+ok  	github.com/openmanet/openmanetd/internal/meshjoin	(cached)
+ok  	github.com/openmanet/openmanetd/internal/mgmt	(cached)
+ok  	github.com/openmanet/openmanetd/internal/network	(cached)
+ok  	github.com/openmanet/openmanetd/internal/network/morseregdb	(cached)
+ok  	github.com/openmanet/openmanetd/internal/openmanet	0.005s
+?   	github.com/openmanet/openmanetd/internal/openmanet/server	[no test files]
+ok  	github.com/openmanet/openmanetd/internal/openmanet/server/handlers	0.625s
+ok  	github.com/openmanet/openmanetd/internal/security	(cached)
+ok  	github.com/openmanet/openmanetd/internal/system	(cached)
+ok  	github.com/openmanet/openmanetd/internal/sysupgrade	(cached)
+ok  	github.com/openmanet/openmanetd/internal/terminal	(cached)
+ok  	github.com/openmanet/openmanetd/internal/tzinfo	(cached)
+ok  	github.com/openmanet/openmanetd/internal/util	(cached)
+ok  	github.com/openmanet/openmanetd/internal/util/board	(cached)
+ok  	github.com/openmanet/openmanetd/internal/util/logger	(cached)
+ok  	github.com/openmanet/openmanetd/internal/websocket	(cached)
+ok  	github.com/openmanet/openmanetd/internal/wireless	(cached)
+exit=0

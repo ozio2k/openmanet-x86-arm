@@ -1,0 +1,10 @@
+83eba02f46862466faa66423207bf772b0051acb060432ad342bb60895c81b4d *config.buildinfo
+1ee30be30afc1ed1dc77471c7b1a2bb7af4e53457b7ef9f77866733bfaf71a2a *feeds.buildinfo
+dbda2971583d7b0921458537136d8c29a3796587c0f2d269317d93b9d3a8cb86 *openmanet-24.10-1.8.1-x86-64-generic-kernel.bin
+ce8f9b96f6ca068e8e7db49337da5791d952f593a1439abb0c8cca5b5e303cae *openmanet-24.10-1.8.1-x86-64-generic-rootfs.tar.gz
+11e78504943980d95b7a93258707d23dfa77720f4c8907c74d2ec9b839002d8a *openmanet-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz
+1a24a9a4351abef3eb619309092132840f3098c5b3ba7901ef7575b7ae88df4b *openmanet-24.10-1.8.1-x86-64-generic-squashfs-combined.img.gz
+b085b1e601389448475e85252015bc992ef2cba6703a067d8d4695e9ee0571a7 *openmanet-24.10-1.8.1-x86-64-generic-squashfs-rootfs.img.gz
+31f459c3a3de61d7824401de7b50e63de83b3b0864f870df418894b1a509cdc2 *openmanet-24.10-1.8.1-x86-64-generic.manifest
+b52d52a78fdbe2812c82e13ec41c4d4abe337cf3ccec41cd5f3ebcd591de0ecc *profiles.json
+f456b7a680f84f990f798703ca1732a81a45c9f947966dde0d5677107ab82d07 *version.buildinfo

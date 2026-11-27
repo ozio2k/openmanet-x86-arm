@@ -1,0 +1,326 @@
+make: Entering directory '/usr/lib/modules/7.3.4-<distro>/build'
+make[1]: Entering directory '<workspace>/build-tests/morse_driver-mm8108-2.0.0-k7.3.4-<distro>'
+  CC [M]  mac.o
+In file included from mac.c:33:
+./mesh.h:119:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  119 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:125:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  125 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:135:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  135 |         return (mesh_mpm_frm->u.action.u.self_prot.variable + 2 +
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:150:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  150 |             (mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN ||
+      |              ~~~~~~~~~~~~~~ ^
+./mesh.h:151:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  151 |              mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM))
+      |              ~~~~~~~~~~~~~~ ^
+mac.c:5943:18: error: use of undeclared identifier 'IEEE80211_MIN_ACTION_SIZE'
+ 5943 |         int frame_len = IEEE80211_MIN_ACTION_SIZE + sizeof(morse_oui) +
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~
+mac.c:5951:49: error: use of undeclared identifier 'IEEE80211_MIN_ACTION_SIZE'
+ 5951 |         action = (struct ieee80211_mgmt *)skb_put(skb, IEEE80211_MIN_ACTION_SIZE);
+      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~
+mac.c:5952:20: error: use of undeclared identifier 'IEEE80211_MIN_ACTION_SIZE'
+ 5952 |         memset(action, 0, IEEE80211_MIN_ACTION_SIZE);
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~
+8 errors generated.
+make[3]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: mac.o] Error 1
+  CC [M]  init.o
+  CC [M]  skbq.o
+  CC [M]  debug.o
+  CC [M]  trace.o
+  CC [M]  mm8108.o
+  CC [M]  mm6108.o
+  CC [M]  command.o
+In file included from command.c:30:
+./mesh.h:119:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  119 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:125:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  125 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:135:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  135 |         return (mesh_mpm_frm->u.action.u.self_prot.variable + 2 +
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:150:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  150 |             (mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN ||
+      |              ~~~~~~~~~~~~~~ ^
+./mesh.h:151:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  151 |              mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM))
+      |              ~~~~~~~~~~~~~~ ^
+5 errors generated.
+make[3]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: command.o] Error 1
+  CC [M]  hw.o
+  CC [M]  beacon.o
+In file included from beacon.c:21:
+./mesh.h:119:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  119 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:125:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  125 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:135:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  135 |         return (mesh_mpm_frm->u.action.u.self_prot.variable + 2 +
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:150:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  150 |             (mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN ||
+      |              ~~~~~~~~~~~~~~ ^
+./mesh.h:151:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  151 |              mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM))
+      |              ~~~~~~~~~~~~~~ ^
+5 errors generated.
+make[3]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: beacon.o] Error 1
+  CC [M]  pageset.o
+  CC [M]  pager_hw.o
+  CC [M]  ps.o
+  CC [M]  raw.o
+  CC [M]  twt.o
+  CC [M]  cac.o
+  CC [M]  ndpprobe.o
+  CC [M]  of.o
+of.c:8:10: fatal error: 'linux/of_gpio.h' file not found
+    8 | #include <linux/of_gpio.h>
+      |          ^~~~~~~~~~~~~~~~~
+1 error generated.
+make[3]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: of.o] Error 1
+  CC [M]  firmware.o
+  CC [M]  yaps.o
+  CC [M]  yaps_hw.o
+  CC [M]  watchdog.o
+  CC [M]  event.o
+  CC [M]  crc16_xmodem.o
+  CC [M]  offload.o
+  CC [M]  vendor_ie.o
+  CC [M]  bus_test.o
+  CC [M]  ocs.o
+  CC [M]  mbssid.o
+  CC [M]  mem_access.o
+  CC [M]  mesh.o
+In file included from mesh.c:11:
+./mesh.h:119:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  119 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:125:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  125 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:135:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  135 |         return (mesh_mpm_frm->u.action.u.self_prot.variable + 2 +
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:150:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  150 |             (mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN ||
+      |              ~~~~~~~~~~~~~~ ^
+./mesh.h:151:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  151 |              mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM))
+      |              ~~~~~~~~~~~~~~ ^
+mesh.c:730:23: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  730 |                     (mgmt->u.action.u.self_prot.action_code == PLINK_OPEN ||
+      |                      ~~~~~~~~~~~~~~ ^
+mesh.c:731:23: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  731 |                      mgmt->u.action.u.self_prot.action_code == PLINK_CONFIRM ||
+      |                      ~~~~~~~~~~~~~~ ^
+mesh.c:732:23: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  732 |                      mgmt->u.action.u.self_prot.action_code == PLINK_CLOSE)) {
+      |                      ~~~~~~~~~~~~~~ ^
+8 errors generated.
+make[3]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: mesh.o] Error 1
+  CC [M]  page_slicing.o
+  CC [M]  pv1.o
+  CC [M]  hw_scan.o
+  CC [M]  coredump.o
+  CC [M]  peer.o
+  CC [M]  led.o
+  CC [M]  bss_stats.o
+  CC [M]  hw_beacon.o
+  CC [M]  sysfs.o
+  CC [M]  scan_result_cache.o
+  CC [M]  wowlan.o
+  CC [M]  monitor.o
+  CC [M]  sdio.o
+sdio.c:1151:12: error: no previous prototype for function 'morse_sdio_init' [-Werror,-Wmissing-prototypes]
+ 1151 | int __init morse_sdio_init(void)
+      |            ^
+sdio.c:1151:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1151 | int __init morse_sdio_init(void)
+      | ^
+      | static 
+sdio.c:1161:6: error: no previous prototype for function 'morse_sdio_exit' [-Werror,-Wmissing-prototypes]
+ 1161 | void morse_sdio_exit(void)
+      |      ^
+sdio.c:1161:1: note: declare 'static' if the function is not intended to be used outside of this translation unit
+ 1161 | void morse_sdio_exit(void)
+      | ^
+      | static 
+2 errors generated.
+make[3]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: sdio.o] Error 1
+  CC [M]  usb.o
+  CC [M]  vendor.o
+In file included from vendor.c:16:
+./mesh.h:119:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  119 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:125:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  125 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:135:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  135 |         return (mesh_mpm_frm->u.action.u.self_prot.variable + 2 +
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+./mesh.h:150:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  150 |             (mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN ||
+      |              ~~~~~~~~~~~~~~ ^
+./mesh.h:151:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  151 |              mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM))
+      |              ~~~~~~~~~~~~~~ ^
+5 errors generated.
+make[3]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: vendor.o] Error 1
+  CC [M]  uaccess.o
+  CC [M]  wiphy.o
+wiphy.c:1869:17: error: incompatible function pointer types initializing 'int (*)(struct wiphy *, struct wireless_dev *, const u8 *, struct station_info *)' (aka 'int (*)(struct wiphy *, struct wireless_dev *, const unsigned char *, struct station_info *)') with an expression of type 'int (struct wiphy *, struct net_device *, const u8 *, struct station_info *)' (aka 'int (struct wiphy *, struct net_device *, const unsigned char *, struct station_info *)') [-Wincompatible-function-pointer-types]
+ 1869 |         .get_station = morse_wiphy_get_station,
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~
+wiphy.c:1875:13: error: incompatible function pointer types initializing 'int (*)(struct wiphy *, struct wireless_dev *, struct cfg80211_mgmt_tx_params *, u64)' (aka 'int (*)(struct wiphy *, struct wireless_dev *, struct cfg80211_mgmt_tx_params *, unsigned long long)') with an expression of type 'int (struct wiphy *, struct wireless_dev *, struct cfg80211_mgmt_tx_params *, u64 *)' (aka 'int (struct wiphy *, struct wireless_dev *, struct cfg80211_mgmt_tx_params *, unsigned long long *)') [-Wincompatible-function-pointer-types]
+ 1875 |         .mgmt_tx = morse_wiphy_mgmt_tx,
+      |                    ^~~~~~~~~~~~~~~~~~~
+2 errors generated.
+make[3]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: wiphy.o] Error 1
+  CC [M]  mmrc/mmrc_osal.o
+  CC [M]  mmrc-submodule/src/core/mmrc.o
+  CC [M]  rc.o
+  CC [M]  mmrc_debugfs.o
+  CC [M]  dot11ah/main.o
+In file included from dot11ah/main.c:18:
+dot11ah/../mesh.h:119:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  119 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:125:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  125 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:135:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  135 |         return (mesh_mpm_frm->u.action.u.self_prot.variable + 2 +
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:150:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  150 |             (mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN ||
+      |              ~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:151:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  151 |              mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM))
+      |              ~~~~~~~~~~~~~~ ^
+5 errors generated.
+make[4]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: dot11ah/main.o] Error 1
+  CC [M]  dot11ah/debug.o
+  CC [M]  dot11ah/tx_11n_to_s1g.o
+In file included from dot11ah/tx_11n_to_s1g.c:19:
+dot11ah/../mesh.h:119:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  119 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:125:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  125 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:135:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  135 |         return (mesh_mpm_frm->u.action.u.self_prot.variable + 2 +
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:150:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  150 |             (mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN ||
+      |              ~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:151:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  151 |              mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM))
+      |              ~~~~~~~~~~~~~~ ^
+dot11ah/tx_11n_to_s1g.c:676:25: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  676 |         switch (back->u.action.u.addba_req.action_code) {
+      |                 ~~~~~~~~~~~~~~ ^
+dot11ah/tx_11n_to_s1g.c:678:18: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  678 |                 back->u.action.u.addba_req.action_code = WLAN_ACTION_NDP_ADDBA_REQ;
+      |                 ~~~~~~~~~~~~~~ ^
+dot11ah/tx_11n_to_s1g.c:681:18: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  681 |                 back->u.action.u.addba_req.action_code = WLAN_ACTION_NDP_ADDBA_RESP;
+      |                 ~~~~~~~~~~~~~~ ^
+dot11ah/tx_11n_to_s1g.c:684:18: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  684 |                 back->u.action.u.addba_req.action_code = WLAN_ACTION_NDP_DELBA;
+      |                 ~~~~~~~~~~~~~~ ^
+dot11ah/tx_11n_to_s1g.c:1017:51: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+ 1017 |         cap_info = le16_to_cpu(*(__le16 *)mgmt->u.action.u.self_prot.variable);
+      |                                           ~~~~~~~~~~~~~~ ^
+/usr/lib/modules/7.3.4-<distro>/build/include/linux/byteorder/generic.h:91:21: note: expanded from macro 'le16_to_cpu'
+   91 | #define le16_to_cpu __le16_to_cpu
+      |                     ^
+/usr/lib/modules/7.3.4-<distro>/build/include/uapi/linux/byteorder/little_endian.h:37:51: note: expanded from macro '__le16_to_cpu'
+   37 | #define __le16_to_cpu(x) ((__force __u16)(__le16)(x))
+      |                                                   ^
+dot11ah/tx_11n_to_s1g.c:1020:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+ 1020 |                 if (mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN) {
+      |                     ~~~~~~~~~~~~~~ ^
+dot11ah/tx_11n_to_s1g.c:1035:29: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+ 1035 |                 } else if (mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM) {
+      |                            ~~~~~~~~~~~~~~ ^
+12 errors generated.
+make[4]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: dot11ah/tx_11n_to_s1g.o] Error 1
+  CC [M]  dot11ah/rx_s1g_to_11n.o
+In file included from dot11ah/rx_s1g_to_11n.c:18:
+dot11ah/../mesh.h:119:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  119 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:125:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  125 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:135:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  135 |         return (mesh_mpm_frm->u.action.u.self_prot.variable + 2 +
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:150:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  150 |             (mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN ||
+      |              ~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:151:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  151 |              mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM))
+      |              ~~~~~~~~~~~~~~ ^
+dot11ah/rx_s1g_to_11n.c:1532:25: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+ 1532 |         switch (back->u.action.u.addba_req.action_code) {
+      |                 ~~~~~~~~~~~~~~ ^
+dot11ah/rx_s1g_to_11n.c:1534:18: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+ 1534 |                 back->u.action.u.addba_req.action_code = WLAN_ACTION_ADDBA_REQ;
+      |                 ~~~~~~~~~~~~~~ ^
+dot11ah/rx_s1g_to_11n.c:1537:18: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+ 1537 |                 back->u.action.u.addba_req.action_code = WLAN_ACTION_ADDBA_RESP;
+      |                 ~~~~~~~~~~~~~~ ^
+dot11ah/rx_s1g_to_11n.c:1540:18: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+ 1540 |                 back->u.action.u.addba_req.action_code = WLAN_ACTION_DELBA;
+      |                 ~~~~~~~~~~~~~~ ^
+dot11ah/rx_s1g_to_11n.c:1601:38: error: use of undeclared identifier 'IEEE80211_MIN_ACTION_SIZE'
+ 1601 |         if (length_11n <= 0 || length_11n < IEEE80211_MIN_ACTION_SIZE + 3)
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~~~~
+10 errors generated.
+make[4]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: dot11ah/rx_s1g_to_11n.o] Error 1
+  CC [M]  dot11ah/ie.o
+In file included from dot11ah/ie.c:19:
+dot11ah/../mesh.h:119:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  119 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:125:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  125 |         return (mesh_mpm_frm->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM);
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:135:33: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  135 |         return (mesh_mpm_frm->u.action.u.self_prot.variable + 2 +
+      |                 ~~~~~~~~~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:150:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  150 |             (mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_OPEN ||
+      |              ~~~~~~~~~~~~~~ ^
+dot11ah/../mesh.h:151:22: error: no member named 'u' in 'struct ieee80211_mgmt::(unnamed union)::(unnamed at /usr/lib/modules/7.3.4-<distro>/build/include/linux/ieee80211.h:1058:3)'
+  151 |              mgmt->u.action.u.self_prot.action_code == WLAN_SP_MESH_PEERING_CONFIRM))
+      |              ~~~~~~~~~~~~~~ ^
+5 errors generated.
+make[4]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:290: dot11ah/ie.o] Error 1
+  CC [M]  dot11ah/tim.o
+  CC [M]  dot11ah/reg.o
+  CC [M]  dot11ah/s1g_ieee80211.o
+  CC [M]  dot11ah/s1g_channels.o
+  CC [M]  dot11ah/reg_rules.o
+make[4]: Target 'dot11ah/' not remade because of errors.
+make[3]: *** [/usr/lib/modules/7.3.4-<distro>/build/scripts/Makefile.build:551: dot11ah] Error 2
+make[3]: Target './' not remade because of errors.
+make[2]: *** [/usr/lib/modules/7.3.4-<distro>/build/Makefile:2238: .] Error 2
+make[2]: Target 'modules' not remade because of errors.
+make[1]: *** [/usr/lib/modules/7.3.4-<distro>/build/Makefile:248: __sub-make] Error 2
+make[1]: Target 'modules' not remade because of errors.
+make[1]: Leaving directory '<workspace>/build-tests/morse_driver-mm8108-2.0.0-k7.3.4-<distro>'
+make: *** [Makefile:248: __sub-make] Error 2
+make: Target 'modules' not remade because of errors.
+make: Leaving directory '/usr/lib/modules/7.3.4-<distro>/build'

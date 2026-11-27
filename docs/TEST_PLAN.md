@@ -1,0 +1,77 @@
+# Test Plan
+
+Paths in this file (`evidence/…`, `tools/…`) are relative to the repository root.
+
+**Validation types.** Every test is one of: **Build** (compiles, policy checks), **VM** (QEMU virtual machines with simulated radios or wired links: proves the software, never radios, USB or power) or **Hardware** (a physical computer with a physical radio). The section headings below say which. A VM pass is never reported as a hardware pass.
+
+Rule: **a test passes only when its evidence is captured in `evidence/`** (logs, `iw` and `batctl` output, pcap). Results as of 2026-11-25 are in the Status column; anything without a status has not been run.
+
+## Build tests
+
+| ID | Test | Pass criterion | Status |
+|---|---|---|---|
+| T-BLD-0 | Compile Morse mm8108-2.0.0 against a stock modern kernel (7.3.4) | Informational | **Run: FAILED, 68 errors** (`evidence/morse_driver-mm8108-2.0.0_vs_linux-7.3.4.build.log`) |
+| T-BLD-1 | Upstream `ekh-bcm2711` builds from the fork, unchanged | Image built; manifest identical to upstream | **Config level PASSED:** fork vs upstream `.config` identical, 7,747 lines, 0 differences (`evidence/regress/`). A full RPi image compile has not been run. |
+| T-BLD-2 | `generic-x86-64` image builds | `combined-efi.img.gz` and sha256 produced | **PASSED** on the third run (runs 1–2 failed, fixed; logs kept). `combined-efi.img.gz` sha256 `b139dbb8…967e` (`evidence/x86-64-image-sha256sums.txt`). |
+| T-BLD-3 | `generic-armv8` image builds | Image produced | **PASSED** on the first run. `combined-efi.img.gz` sha256 `c6f05ae4…3a77`. Boots under QEMU aarch64 UEFI: board ID `omu,generic-armv8`, morse, dot11ah and batman_adv loaded, openmanetd running (`evidence/t-vm-a64-boot.txt`). |
+| T-BLD-4 | openmanetd `make test` after the refactor | 100 % of upstream tests pass | **PASSED for the Phase 2 board change:** `go test ./internal/...`, 42 ok and 27 with no tests; gofmt clean (`evidence/openmanetd-test-fork.log`). The platform refactor itself is Phase 4. |
+| T-BLD-5 | Native kernel B1 plus Morse driver builds | `morse.ko` and `dot11ah.ko` link against it; `modinfo` vermagic matches | Not run |
+| T-BLD-6 | Reproducible x86-64 image | Two clean builds of one `omu.lock` are bit-identical | **PASSED** for the final lock (firmware `57b419c9`, packages `075ca4fd`, openmanetd `64962e68`) and for the three locks before it: kernel, both images, rootfs and manifest identical; UEFI image `f1b3d4a2…` (`evidence/reproducibility-x86-64.txt`). Before the LuCI/kernel fix: FAILED. CI repeats it weekly on two independent runners per board (`reproducibility.yml`, not yet run on GitHub). |
+| T-BLD-7 | Image policy (`tools/check-image.sh`) | Licence texts present; no unknown-licence BCFs; no Edgeport firmware; radio files present; no private keys or build-host paths | **PASSED** on both boards, 16 checks (`evidence/check-image-generic-*.txt`) |
+| T-BLD-8 | Dependency vulnerabilities (`tools/vuln-scan.sh`, govulncheck v1.10.0) | No known vulnerabilities in the shipped openmanetd | **PASSED:** 0 detected in the binary extracted from each image (x86-64, ARMv8) and in the source (`evidence/vuln-scan-generic-*.txt`). Before the fix: FAILED, 27 findings (`evidence/govulncheck-openmanetd-binary.txt`). |
+| T-BLD-9 | Release signing workflow (`tools/test-signing.sh`, throwaway keys) | Good signatures verify; tampered files or sums, wrong key, wrong namespace and missing signature are rejected; signing refuses an incomplete release | **PASSED** 9 of 9 (`evidence/t-sign-workflow.txt`) |
+| T-BLD-10 | Distribution gate | `tools/release.sh` refuses while any clearance item is open | **PASSED:** refused, listing C1 and C2 |
+
+## Virtual tests (no radios)
+
+| ID | Test | Pass criterion | Status |
+|---|---|---|---|
+| T-VM-1 | x86-64 image boots in QEMU/OVMF | Login prompt; openmanetd running; ports bound only as configured | **PASSED** boot and services. Board ID `omu,generic-x86-64`; morse, dot11ah and batman_adv loaded; chipreset guard active. Ports bind to all interfaces, as S1 (upstream default). |
+| T-VM-2 | Two or three VMs with veth or `mac80211_hwsim` 802.11s (non-S1G) + batman-adv | `batctl o` shows neighbours; alfred datatypes 100–103 exchanged | **PASSED** with 3 VMs on wired batman-adv. BATMAN_V; full IP mesh 0 % loss; Alfred 102/103 3 of 3 on every node; 100 has 0 (no gateway configured). |
+| T-VM-3 | PTT multicast across VMs | RTP on `239.192.41.1:38801` decodes as Opus | **Transport PASSED:** PTT `239.192.41.1:38801` and ATAK `239.2.3.1:6969` datagrams were received on both peers. Opus decoding was **not tested** (comms off, no audio device). |
+| T-VM-4 | Transactional config: apply a bad config | Automatic rollback within 120 s; connectivity restored | Not run (Phase 4 feature) |
+| T-VM-5 | SAE 802.11s mesh on two `mac80211_hwsim` radios (non-S1G) | plink ESTAB, authorized | **PASSED** (`evidence/t-vm-5-sae-mesh.txt`) |
+| T-VM-6 | QEMU smoke test (`tools/vm/smoke-test.sh`), x86-64 UEFI with KVM | Boots; release; board ID; openmanetd running; HaLow and mesh modules; reset guard; diag tool; licence files; no unknown BCFs; gpsd not on the console | **PASSED** 11 of 11 on UEFI image `f1b3d4a2…` (`evidence/t-vm-smoke-x86-64.txt`) |
+| T-VM-7 | Same smoke test, ARMv8 UEFI (QEMU `virt`, emulated) | Same | **PASSED** 11 of 11 on `70b80bb1…`, after fixing the gpsd console bug it found (`evidence/t-vm-smoke-armv8.txt`) |
+
+## Security tests
+
+| ID | Test | Pass criterion |
+|---|---|---|
+| T-SEC-1 | Port scan from a non-mesh interface (native) | No openmanetd ports reachable |
+| T-SEC-2 | Empty-password login | Rejected |
+| T-SEC-3 | ApplySetup without a setup token | 401 / 403 |
+| T-SEC-4 | WebSocket from a foreign Origin | 403 |
+| T-SEC-5 | Process listing and logs contain no SAE key or tokens | `ps`, journal and log grep are clean |
+| T-SEC-6 | Fuzz config inputs (interface names, channels, country) | Rejected with no subprocess spawned |
+
+## Hardware tests (⛔ each session needs approval; nothing on production machines)
+
+| ID | Target | Test | Pass criterion | Status |
+|---|---|---|---|---|
+| T-HW-1 | Generic PC + GW16170 | USB enumerate | `325b:8100`; driver probes; firmware and BCF load (`dmesg`) | Results from private test hardware are not published; rerun with the procedures in `hardware-validation.md` and publish anonymised evidence. |
+| T-HW-2 | Same | Country set | `iw reg get` / `morse_cli` show the chosen country; no "Regdom not found in BCF" message | Results from private test hardware are not published; rerun with the procedures in `hardware-validation.md` and publish anonymised evidence. |
+| T-HW-3 | x86-64 PC | USB boot | Boots; console; GW16170 works; internal disks untouched (hash before and after) | Results from private test hardware are not published; rerun with the procedures in `hardware-validation.md` and publish anonymised evidence. |
+| T-HW-3b | x86-64 PC | Install to the internal drive | Internal install reads back identical to the image | Results from private test hardware are not published; rerun with the procedures in `hardware-validation.md` and publish anonymised evidence. |
+| T-HW-4 | CM4 (upstream board) | Regression on the fork build | Same behaviour as an upstream image | Config level only (T-BLD-1) |
+| T-HW-5 | USB power | GW16170 at maximum TX power | No brown-out or USB resets during a 30-minute iperf run | Not yet published. Use HW-USB-1 (powered hub). |
+
+Procedures for the open hardware tests: [`hardware-validation.md`](hardware-validation.md). **HW-USB-1** (powered hub) settles T-HW-5's cause; **HW-MESH** covers T-INT-1–3 and T-HW-5 under load.
+
+## Interoperability tests with upstream nodes
+
+| ID | Test | Pass criterion |
+|---|---|---|
+| T-INT-1 | Generic node joins a mesh of stock OpenMANET nodes | SAE peering established; `iw mesh` plinks ESTAB |
+| T-INT-2 | batman-adv | BATMAN_V originators both ways; gateway announcements seen |
+| T-INT-3 | alfred | Node, position and gateway records visible in both UIs |
+| T-INT-4 | PTT and ATAK | Two-way PTT audio; CoT SA visible on ATAK clients on both sides |
+| T-INT-5 | BLOS | VXLAN over Tailscale between a generic node and an upstream node |
+| T-INT-6 | Soak | 24 h mesh with ≥ 3 nodes; no driver resets; throughput logged |
+
+## Regulatory tests
+
+| ID | Test | Pass criterion |
+|---|---|---|
+| T-REG-1 | Radio stays disabled until a country is set | No TX before country configuration (spectrum check if available) |
+| T-REG-2 | Country/BCF mismatch | Bring-up refused; no fallback to the first regdom (see ROADMAP R-REG) |

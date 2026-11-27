@@ -1,0 +1,51 @@
+tcp 0.0.0.0:22 2663/dropbear
+tcp 0.0.0.0:443 3315/uhttpd
+tcp 0.0.0.0:80 3315/uhttpd
+tcp 10.41.254.1:53 2621/dnsmasq
+tcp 127.0.0.1:2947 3236/gpsd
+tcp 127.0.0.1:53 2621/dnsmasq
+tcp ::1:2947 3236/gpsd
+tcp ::1:53 2621/dnsmasq
+tcp :::22 2663/dropbear
+tcp :::443 3315/uhttpd
+tcp :::80 3315/uhttpd
+tcp :::8080 4361/openmanetd
+tcp :::8081 4361/openmanetd
+tcp :::8087 4361/openmanetd
+tcp fd01:ed20:ecb4::1:53 2621/dnsmasq
+tcp fe80::5054:ff:fe41:1:53 2621/dnsmasq
+tcp fe80::5054:ff:fe42:1:53 2621/dnsmasq
+udp 0.0.0.0:43266 3416/avahi-daemon:
+udp 0.0.0.0:5353 3416/avahi-daemon:
+udp 0.0.0.0:6969 4361/openmanetd
+udp 10.41.254.1:53 2621/dnsmasq
+udp 127.0.0.1:53 2621/dnsmasq
+udp ::1:53 2621/dnsmasq
+udp :::37856 4175/ntpd
+udp :::5353 3416/avahi-daemon:
+udp :::546 3176/odhcp6c
+udp :::59843 3416/avahi-daemon:
+udp fd01:ed20:ecb4::1:53 2621/dnsmasq
+udp fe80::5054:ff:fe41:1:53 2621/dnsmasq
+udp fe80::5054:ff:fe42:1:53 2621/dnsmasq
+---
+Thu Nov 26 02:35:44 2026 daemon.info openmanetd[4361]: [33mWRN[0m mesh-delta [1mMesh delta tracker: gateway list failure[0m [36merror=[0m[31m[1m"batctl gwj: exit status 1"[0m[0m
+Thu Nov 26 02:35:49 2026 daemon.info openmanetd[4361]: [31mERR[0m mgmt [1mError in gateway data receive tick[0m [36merror=[0m[31m[1m"get mesh config: batctl mj: exit status 1"[0m[0m
+Thu Nov 26 02:35:49 2026 daemon.info openmanetd[4361]: [33mWRN[0m mesh-delta [1mMesh delta tracker: gateway list failure[0m [36merror=[0m[31m[1m"batctl gwj: exit status 1"[0m[0m
+Thu Nov 26 02:35:54 2026 daemon.info openmanetd[4361]: [33mWRN[0m mesh-delta [1mMesh delta tracker: gateway list failure[0m [36merror=[0m[31m[1m"batctl gwj: exit status 1"[0m[0m
+Thu Nov 26 02:35:59 2026 daemon.info openmanetd[4361]: [31mERR[0m mgmt [1mError in gateway data receive tick[0m [36merror=[0m[31m[1m"get mesh config: batctl mj: exit status 1"[0m[0m
+Thu Nov 26 02:35:59 2026 daemon.info openmanetd[4361]: [31mERR[0m mgmt [1mmesh-neighbors publish tick failed[0m [36merror=[0m[31m[1m"read batman neighbors: exit status 1"[0m[0m
+Thu Nov 26 02:35:59 2026 daemon.info openmanetd[4361]: [33mWRN[0m mesh-delta [1mMesh delta tracker: gateway list failure[0m [36merror=[0m[31m[1m"batctl gwj: exit status 1"[0m[0m
+Thu Nov 26 02:36:04 2026 daemon.info openmanetd[4361]: [33mWRN[0m mesh-delta [1mMesh delta tracker: gateway list failure[0m [36merror=[0m[31m[1m"batctl gwj: exit status 1"[0m[0m
+Thu Nov 26 02:36:09 2026 daemon.info openmanetd[4361]: [31mERR[0m mgmt [1mError in gateway data receive tick[0m [36merror=[0m[31m[1m"get mesh config: batctl mj: exit status 1"[0m[0m
+Thu Nov 26 02:36:09 2026 daemon.info openmanetd[4361]: [33mWRN[0m mesh-delta [1mMesh delta tracker: gateway list failure[0m [36merror=[0m[31m[1m"batctl gwj: exit status 1"[0m[0m
+Thu Nov 26 02:36:14 2026 daemon.info openmanetd[4361]: [31mERR[0m mgmt [1mmesh-neighbors publish tick failed[0m [36merror=[0m[31m[1m"read batman neighbors: exit status 1"[0m[0m
+Thu Nov 26 02:36:14 2026 daemon.info openmanetd[4361]: [33mWRN[0m mesh-delta [1mMesh delta tracker: gateway list failure[0m [36merror=[0m[31m[1m"batctl gwj: exit status 1"[0m[0m
+Thu Nov 26 02:36:19 2026 daemon.info openmanetd[4361]: [31mERR[0m mgmt [1mError in gateway data receive tick[0m [36merror=[0m[31m[1m"get mesh config: batctl mj: exit status 1"[0m[0m
+Thu Nov 26 02:36:19 2026 daemon.info openmanetd[4361]: [33mWRN[0m mesh-delta [1mMesh delta tracker: gateway list failure[0m [36merror=[0m[31m[1m"batctl gwj: exit status 1"[0m[0m
+Thu Nov 26 02:36:24 2026 daemon.info openmanetd[4361]: [33mWRN[0m mesh-delta [1mMesh delta tracker: gateway list failure[0m [36merror=[0m[31m[1m"batctl gwj: exit status 1"[0m[0m
+---
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+eth0             UP             52:54:00:42:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+eth1             UP             52:54:00:41:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-lan           UP             52:54:00:42:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 

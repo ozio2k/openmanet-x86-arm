@@ -1,0 +1,85 @@
+go version go1.26.3 linux/amd64
+Go: go1.26.3
+Scanner: govulncheck@v1.10.0
+DB: https://vuln.go.dev
+DB updated: 2026-11-24 15:56:00 +0000 UTC
+      #4: internal/frontend/bridge_auth.go:80:31: frontend.bridgeAuthTransport.RoundTrip calls http.Transport.RoundTrip, which eventually calls tls.Dialer.DialContext
+
+Vulnerability #18: GO-2026-6089
+    Apply ReadHeaderTimeout when doing unencrypted HTTP/2 check in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6089
+  Standard library
+    Found in: net/http@go1.26.3
+    Fixed in: net/http@go1.26.6
+    Example traces found:
+      #1: internal/openmanet/openmanet.go:475:33: openmanet.applyRuntimeTuning calls http.ListenAndServe
+      #2: internal/openmanet/openmanet.go:315:41: openmanet.Start calls http.Server.ListenAndServe
+      #3: internal/frontend/server.go:234:36: frontend.Run calls http.Server.ListenAndServeTLS
+
+Vulnerability #19: GO-2026-6088
+    Add recursion depth guard during decode in encoding/xml
+  More info: https://pkg.go.dev/vuln/GO-2026-6088
+  Standard library
+    Found in: encoding/xml@go1.26.3
+    Fixed in: encoding/xml@go1.26.6
+    Example traces found:
+      #1: internal/gpsd/cot_listener.go:293:25: gpsd.parseCoTPositionXML calls xml.Unmarshal
+
+Vulnerability #20: GO-2026-5972
+    Enforce maximum recursion depth in encoding/asn1
+  More info: https://pkg.go.dev/vuln/GO-2026-5972
+  Standard library
+    Found in: encoding/asn1@go1.26.3
+    Fixed in: encoding/asn1@go1.26.6
+    Example traces found:
+      #1: internal/frontend/tls.go:30:35: frontend.buildTLSConfig calls tls.LoadX509KeyPair, which eventually calls asn1.Unmarshal
+
+Vulnerability #21: GO-2026-5856
+    Invoking Encrypted Client Hello privacy leak in crypto/tls
+  More info: https://pkg.go.dev/vuln/GO-2026-5856
+  Standard library
+    Found in: crypto/tls@go1.26.3
+    Fixed in: crypto/tls@go1.26.5
+    Example traces found:
+      #1: internal/openmanet/openmanet.go:315:41: openmanet.Start calls http.Server.ListenAndServe, which eventually calls tls.Conn.HandshakeContext
+      #2: internal/sysupgrade/staged.go:106:29: sysupgrade.Manager.StoreStagedImage calls io.Copy, which eventually calls tls.Conn.Read
+      #3: internal/sysupgrade/staged.go:106:29: sysupgrade.Manager.StoreStagedImage calls io.Copy, which eventually calls tls.Conn.Write
+      #4: internal/frontend/bridge_auth.go:80:31: frontend.bridgeAuthTransport.RoundTrip calls http.Transport.RoundTrip, which eventually calls tls.Dialer.DialContext
+
+Vulnerability #22: GO-2026-5039
+    Arbitrary inputs are included in errors without any escaping in
+    net/textproto
+  More info: https://pkg.go.dev/vuln/GO-2026-5039
+  Standard library
+    Found in: net/textproto@go1.26.3
+    Fixed in: net/textproto@go1.26.4
+    Example traces found:
+      #1: internal/openmanet/server/handlers/comms.go:420:20: handlers.CommsService.StreamAudioTx calls connect.ClientStream[github.com/openmanet/openmanetd/internal/api/openmanet/comms/v1.StreamAudioTxRequest].Receive, which eventually calls textproto.Reader.ReadMIMEHeader
+
+Vulnerability #23: GO-2026-5037
+    Inefficient candidate hostname parsing in crypto/x509
+  More info: https://pkg.go.dev/vuln/GO-2026-5037
+  Standard library
+    Found in: crypto/x509@go1.26.3
+    Fixed in: crypto/x509@go1.26.4
+    Example traces found:
+      #1: internal/sysupgrade/staged.go:106:29: sysupgrade.Manager.StoreStagedImage calls io.Copy, which eventually calls x509.Certificate.Verify
+      #2: internal/sysupgrade/staged.go:106:29: sysupgrade.Manager.StoreStagedImage calls io.Copy, which eventually calls x509.Certificate.VerifyHostname
+      #3: internal/sysupgrade/runner.go:140:21: sysupgrade.ExecSysupgradeRunner.Preflight calls errors.joinError.Error, which calls x509.HostnameError.Error
+
+Vulnerability #24: GO-2026-5026
+    Invoking failure to reject ASCII-only Punycode-encoded labels in
+    golang.org/x/net/idna
+  More info: https://pkg.go.dev/vuln/GO-2026-5026
+  Standard library
+    Found in: net/http@go1.26.3
+    Fixed in: net/http@go1.26.6
+    Example traces found:
+      #1: internal/sysupgrade/checksum.go:41:28: sysupgrade.FetchSHA256Sum calls http.Client.Do
+      #2: internal/frontend/bridge_auth.go:80:31: frontend.bridgeAuthTransport.RoundTrip calls http.Transport.RoundTrip
+
+Your code is affected by 24 vulnerabilities from the Go standard library.
+This scan also found 4 vulnerabilities in packages you import and 3
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.

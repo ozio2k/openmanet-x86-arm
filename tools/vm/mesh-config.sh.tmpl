@@ -1,0 +1,8 @@
+uci -q delete network.wan; uci -q delete network.wan6
+uci set network.bat0=interface
+for kv in proto=batadv routing_algo=BATMAN_V bridge_loop_avoidance=1 hop_penalty=30 bonding=1 aggregated_ogms=1 ap_isolation=0 fragmentation=1 orig_interval=1000 distributed_arp_table=1 network_coding=1 gw_mode=off multicast_mode=0; do uci set network.bat0.${kv%%=*}=${kv#*=}; done
+uci set network.batmesh0=interface; uci set network.batmesh0.proto=batadv_hardif; uci set network.batmesh0.master=bat0; uci set network.batmesh0.device=eth1; uci set network.batmesh0.mtu=1532
+uci set network.ahwlan_dev=device; uci set network.ahwlan_dev.type=bridge; uci set network.ahwlan_dev.name=br-ahwlan; uci add_list network.ahwlan_dev.ports=bat0
+uci set network.ahwlan=interface; uci set network.ahwlan.proto=static; uci set network.ahwlan.device=br-ahwlan; uci set network.ahwlan.ipaddr=10.99.0.@N@; uci set network.ahwlan.netmask=255.255.255.0
+uci set system.@system[0].hostname=omu-vm@N@
+uci commit; /etc/init.d/system reload; /etc/init.d/network restart; sleep 8; /etc/init.d/openmanetd restart; echo CONFIGURED

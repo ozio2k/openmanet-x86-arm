@@ -1,0 +1,12 @@
+== vm1
+3 packets transmitted, 3 packets received, 0% packet loss
+3 packets transmitted, 0 packets received, 100% packet loss
+3 packets transmitted, 0 packets received, 100% packet loss
+== vm2
+3 packets transmitted, 0 packets received, 100% packet loss
+3 packets transmitted, 3 packets received, 0% packet loss
+3 packets transmitted, 0 packets received, 100% packet loss
+== vm3
+3 packets transmitted, 0 packets received, 100% packet loss
+3 packets transmitted, 0 packets received, 100% packet loss
+3 packets transmitted, 3 packets received, 0% packet loss

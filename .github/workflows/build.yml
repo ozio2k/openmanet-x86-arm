@@ -1,0 +1,161 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Build firmware images for every generic board, then test them:
+#   - image policy checks (licence texts, no uncleared files, no keys/paths)
+#   - known-vulnerability scan of the openmanetd binary inside the image
+#   - QEMU smoke test (x86-64 with KVM, ARMv8 under emulation)
+#
+# Distribution gate: firmware images are NOT uploaded anywhere, because on a
+# public repository workflow artifacts are downloadable by anyone, and the
+# images contain components that are not yet cleared for redistribution
+# (tools/distribution-clearance.txt). Only text evidence is uploaded: checksums,
+# package manifests, build configuration and test results. Image upload and the
+# draft-release job run only when the repository variable
+# OMU_DISTRIBUTION_CLEARED is 'true', which a maintainer sets after every
+# clearance item is resolved; tools/release.sh enforces the same rule.
+name: Build firmware
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*-omu.*']
+  pull_request:
+    paths: ['omu.lock', 'tools/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash   # -eo pipefail: a failing command before "| tee" fails the step
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  OMU_GITHUB_OWNER: ${{ github.repository_owner }}
+
+jobs:
+  build:
+    name: Build and test ${{ matrix.board }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - board: generic-x86-64
+            qemu: qemu-system-x86 ovmf
+          - board: generic-armv8
+            qemu: qemu-system-arm qemu-efi-aarch64
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Fetch pinned sources
+        run: tools/fetch-sources.sh
+      - name: Cache source downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: fork/firmware/dl
+          key: dl-${{ matrix.board }}-${{ hashFiles('omu.lock', 'fork/firmware/feeds.conf') }}
+          restore-keys: dl-${{ matrix.board }}-
+      - name: Build container
+        run: podman build -t localhost/omu-build:ubuntu24.04 -f tools/Containerfile tools
+      - name: Build image (clean)
+        run: tools/omu-container.sh env OMU_CLEAN=1 /work/tools/omu-build.sh ${{ matrix.board }}
+      - name: Image policy checks
+        run: tools/omu-container.sh /work/tools/check-image.sh /work/images/build/${{ matrix.board }} | tee evidence/ci-check-image-${{ matrix.board }}.txt
+      - name: Vulnerability scan of the shipped openmanetd
+        run: tools/omu-container.sh /work/tools/vuln-scan.sh /work/images/build/${{ matrix.board }} | tee evidence/ci-vuln-scan-${{ matrix.board }}.txt
+      - name: QEMU smoke test (virtual machine, not hardware)
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends ${{ matrix.qemu }}
+          sudo chmod 666 /dev/kvm || true
+          tools/vm/smoke-test.sh images/build/${{ matrix.board }}/*-squashfs-combined-efi.img.gz evidence/ci-vm-smoke-${{ matrix.board }}.txt
+      - name: Build fingerprint
+        if: always()
+        run: |
+          d=images/build/${{ matrix.board }}
+          [ -d "$d" ] || exit 0
+          tools/omu-container.sh /work/tools/rootfs-hashes.sh /work/$d > evidence/ci-fingerprint-${{ matrix.board }}.txt
+      - name: Upload evidence (text only, no firmware)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence-${{ matrix.board }}
+          path: |
+            images/build/${{ matrix.board }}/sha256sums
+            images/build/${{ matrix.board }}/*.manifest
+            images/build/${{ matrix.board }}/*.buildinfo
+            images/build/${{ matrix.board }}/omu-build.stamp
+            evidence/ci-*-${{ matrix.board }}.txt
+            evidence/build/*.log
+          retention-days: 30
+      - name: Upload images (only when distribution is cleared)
+        if: vars.OMU_DISTRIBUTION_CLEARED == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: images-${{ matrix.board }}
+          path: images/build/${{ matrix.board }}/
+          retention-days: 30
+      - name: Upload corresponding source (tags, cleared only)
+        if: startsWith(github.ref, 'refs/tags/') && vars.OMU_DISTRIBUTION_CLEARED == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dl-${{ matrix.board }}
+          path: fork/firmware/dl
+          retention-days: 7
+
+  release:
+    name: Draft release (unsigned; a maintainer signs it locally)
+    if: startsWith(github.ref, 'refs/tags/') && vars.OMU_DISTRIBUTION_CLEARED == 'true'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tag matches omu.lock
+        run: |
+          v=$(sed -n 's/^OMU_VERSION=//p' omu.lock)
+          [ "refs/tags/v$v" = "$GITHUB_REF" ] || { echo "::error::tag $GITHUB_REF does not match OMU_VERSION $v"; exit 1; }
+      - name: Fetch pinned sources
+        run: tools/fetch-sources.sh
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: artifacts
+      - name: Assemble release
+        run: |
+          mkdir -p images/build/generic-x86-64 images/build/generic-armv8 fork/firmware/dl
+          cp -a artifacts/images-generic-x86-64/. images/build/generic-x86-64/
+          cp -a artifacts/images-generic-armv8/. images/build/generic-armv8/
+          cp -an artifacts/dl-generic-x86-64/. fork/firmware/dl/
+          cp -an artifacts/dl-generic-armv8/. fork/firmware/dl/
+          tools/release.sh --sources
+      - name: Create draft release (not published, not signed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(sed -n 's/^OMU_VERSION=//p' omu.lock)
+          d=dist/openmanet-universal-$v
+          src=openmanet-universal-$v-sources.tar
+          # Release assets are limited to 2 GiB each: split the source tarball and
+          # list the parts in SHA256SUMS instead of the whole file.
+          if [ "$(stat -c %s "$d/$src")" -gt 2000000000 ]; then
+            (cd "$d" && split -b 1900m -d "$src" "$src.part" && rm "$src" \
+              && grep -v " $src\$" SHA256SUMS > SHA256SUMS.new && sha256sum "$src".part* >> SHA256SUMS.new \
+              && mv SHA256SUMS.new SHA256SUMS)
+          fi
+          # Release assets are flat, so ship LICENSES/ as one archive.
+          (cd "$d" && tar -cf "openmanet-universal-$v-LICENSES.tar" LICENSES && rm -r LICENSES \
+            && grep -v ' LICENSES/' SHA256SUMS > SHA256SUMS.new && sha256sum "openmanet-universal-$v-LICENSES.tar" >> SHA256SUMS.new \
+            && mv SHA256SUMS.new SHA256SUMS)
+          (cd "$d" && sha256sum --strict --quiet -c SHA256SUMS)
+          gh release create "v$v" --draft --verify-tag --title "OpenMANET Universal $v" \
+            --notes-file <(sed -n "/^## \[$v\]/,/^## \[/p" CHANGELOG.md | sed '$d') \
+            $(find "$d" -maxdepth 1 -type f)
+          echo "::notice::Draft created. A maintainer must verify it against a local build, sign SHA256SUMS with tools/sign-release.sh and upload SHA256SUMS.sig before publishing."

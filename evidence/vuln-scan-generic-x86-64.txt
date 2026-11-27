@@ -1,0 +1,9 @@
+== 2026-11-27T05:33:44Z govulncheck v1.10.0, binary mode
+image: generic-x86-64, openmanetd sha256 a6485ea5108d5c1d27266042cdbb7ea546f322859e5ee0caa2cf1efc0b84d484
+usr/bin/openmanetd: go1.26.11
+	dep	golang.org/x/crypto	v0.59.0	h1:xS2jhqYbzNrpvkWP2YTDf4TJwBy3ykR03i8vFDxEc7c=
+	dep	golang.org/x/net	v0.63.0	h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+No vulnerabilities found.
+== source mode: /work/fork/openmanetd at 64962e68
+No vulnerabilities found.
+RESULT: no known vulnerabilities

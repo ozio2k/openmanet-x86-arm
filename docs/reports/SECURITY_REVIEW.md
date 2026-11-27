@@ -1,0 +1,41 @@
+# Security Review — Upstream Findings and Requirements for the Fork
+
+Scope: static reading of openmanetd `dc2e0bd3` and packages `22fef8b2`. No dynamic testing was done.
+
+Tags: **[V]** verified in source, **[A]** assumption.
+
+## Findings in upstream
+
+| # | Severity (for a generic/native deployment) | Finding | Evidence |
+|---|---|---|---|
+| S1 | High | **The API and UI bind to every interface by default**: frontend `0.0.0.0:8080` / `:8081` and API `0.0.0.0:8087`. On a laptop or desktop that is also on another network (home Wi-Fi, Ethernet), this exposes management outside the mesh. | `internal/config/config.go:112-117` [V] |
+| S2 | High | **The default credential is `root` with an empty password.** `pam_unix nullok` lets it in. | `openmanetd/docs/api-authentication.md:36-37` [V, as upstream documentation]. The OpenWrt default is no root password [A]. |
+| S3 | High (on native) | **The web terminal is enabled by default** (`DefaultTerminalEnable = true`, shell `/bin/login`). It serves an interactive root login over WebSocket. Auth and origin checks apply, but on a distribution host this is a remote root shell surface. | `config.go:209-210`; `internal/terminal/config.go:3,54`; `internal/frontend/server.go:282` [V] |
+| S4 | Medium | **Unauthenticated setup endpoint.** `SetupService/ApplySetup` skips auth. Its guard only refuses when setup is disabled or already complete. Before first setup, anyone who can reach :8087 can configure the node, including the mesh key. | `internal/auth/middleware.go:150-162`; `handlers/setup.go:838-853` [V] |
+| S5 | Medium | **Plain HTTP by default.** The TLS cert and key default to empty, and the API on :8087 is HTTP. Session tokens and passwords cross the mesh in cleartext unless TLS is configured. The mesh link itself is SAE-encrypted, which mitigates this over the HaLow link. | `config.go:113-115`; `api-authentication.md` [V] |
+| S6 | Medium | **Documentation contradicts the code** on the auth default. The docs say `auth.enable: false` is "the default"; the code has `DefaultAuthEnable = true`. | `api-authentication.md` "Disabling authentication"; `config.go:181` [V] |
+| S7 | Medium | **Integrity of downloaded code and data.** Sysupgrade checks SHA-256 against a sums file from the same GitHub release; there is no signature, so it relies on TLS and GitHub account security. The Whisper model is downloaded with **no hash pin**. | `internal/sysupgrade/checksum.go`, `github.go:16`; `internal/frontend/whisper.go:24` (no sha or verify in the file) [V] |
+| S8 | Medium | **Unpinned build input.** The openmanetd OpenWrt package builds `PKG_SOURCE_VERSION:=main` with `PKG_HASH:=skip`, so it is not reproducible and is supply-chain sensitive. | `packages/openmanetd/Makefile:10-11` [V] |
+| S9 | Low / Info | **Everything runs as root** under procd, with no user or capability restriction. | `packages/openmanetd/files/openmanetd.init` [V] |
+| S10 | Info | **pprof is off by default** and bound to `127.0.0.1:6060` when enabled. That is good. | `config.go`, `openmanet.go:469-477` [V] |
+| S11 | Info | **Good practices already present:** WebSocket `CheckOrigin` with trusted-origin checks; 256-bit session tokens; HttpOnly cookies; "Authorization header wins" handling. | `internal/frontend/server.go:33-41`; `api-authentication.md` [V] |
+| S12 | Info | **Morse firmware SLA §9:** "Some features … may transmit a limited amount of data to Morse Micro … before a crash event". The OpenMANET `morse-copy-coredump` package contains no network upload (no curl, wget or http in `files/`). | Firmware `LICENSE:95-98` [V]; package files [V]. Which firmware features §9 means is [A]. |
+| S13 | Medium (High on native) | **Automatic, non-transactional network rewrite and reboot.** After openmanetd's `AddressReservationWorker` picks a mesh address, it **deletes the `lan` network and its DHCP section** and then **reboots** the node, without asking anyone. This is the mesh bootstrap working as designed, but on a general-purpose computer it would drop the operator's LAN configuration and restart the machine. | `internal/mgmt/address_reservation.go:240-283` (cleanup at :293-336) [V]. **Observed live in T-VM-2 (2026-11-25):** `network.lan` was removed and the VM rebooted once. |
+| S14 | Info (generic boards) | **The in-app firmware updater checks `OpenMANET/firmware` releases** and picks an asset by board-name tokens. A PC's DMI board name matches no upstream asset, so on generic boards it finds nothing (it fails safe), and it never offers OpenMANET Universal releases. Update generic boards manually with `sysupgrade`. | `internal/openmanet/openmanet.go:141,147`; `internal/sysupgrade/asset.go:47-79` [V] |
+| S15 | High | **Known vulnerabilities in the shipped openmanetd binary** (`govulncheck -mode binary`, 2026-11-26): 27 findings. Most are in the Go 1.26.4 standard library (fixed in 1.26.5–1.26.11); the rest are in `golang.org/x/net` 0.59.0 (fixed in 0.62.0) and `golang.org/x/crypto` 0.57.0. Source-mode analysis found 24 standard-library findings reachable from openmanetd code paths (HTTP server, TLS, XML CoT parsing). Fix: bump `lang/golang/golang1.26` in the packages feed and the two modules in `go.mod`. **Fixed** (packages `9501770`, `057bb1e`; openmanetd `64962e68`): Go 1.26.11, `x/net` 0.63.0, `x/crypto` 0.59.0, and the `go` directive raised to 1.26.11 so an older toolchain refuses to build. `govulncheck` on the source and on the binaries taken from the rebuilt x86-64 and ARMv8 images: no vulnerabilities. | Before: `evidence/govulncheck-openmanetd-binary.txt`, `evidence/govulncheck-openmanetd.txt`. After: `evidence/govulncheck-openmanetd-binary-go1.26.11.txt`, `evidence/govulncheck-openmanetd-source-go1.26.11.txt`, `evidence/govulncheck-openmanetd-binary-armv8-go1.26.11.txt` [V] |
+| S16 | Medium (generic boards) | **Network behaviour before setup.** A fresh image runs a DHCP server on its Ethernet port (`10.41.254.1/16`) and, if a radio is present, brings up a HaLow access point at 27 dBm with a random 8-character SAE key before the setup wizard runs. On a PC plugged into an existing LAN, the DHCP server can hand out addresses to other devices. | Observed on test hardware, 2026-11-26 [V]; `morse/scripts/morse-wireless-defaults` (random key) [V] |
+| S17 | Low | **SSH and root password.** dropbear refuses an empty password (good), so SSH is unusable until a root password is set at the console or in the web UI. The package-signing private key `key-build` is created world-readable (0644) in the build tree; it is git-ignored. | Observed 2026-11-26 [V] |
+
+## Requirements for the fork (native track; recommended upstream as well)
+
+1. **Bind** the API and UI to `bat0` / the mesh bridge and to loopback by default. Never to `0.0.0.0` on native.
+2. **Credentials.** No account with an empty password is accepted. First boot requires setting one, at the console or with a one-time setup token printed to the local console or journal. Use PAM without `nullok`, or a dedicated `openmanet` credential store (argon2id hash, file mode 0600).
+3. **ApplySetup** requires a one-time setup token before setup is complete.
+4. **The web terminal is off** natively. It is enabled only explicitly, and only for a named non-root user.
+5. **TLS on by default,** with a self-signed certificate generated at install and its fingerprint shown on the console.
+6. **Secrets** (SAE key, Tailscale auth key) are stored root-only (0600) or in systemd credentials. They are never placed on command lines (hostapd configuration is written to a 0600 file), and never logged.
+7. **Input validation.** Upstream already uses `buf.validate` [V in `go.mod`]. On native, add allow-lists: interface names `^[a-z0-9_.-]{1,15}$`, numeric ranges for channel and power, and country codes from the BCF list.
+8. **Subprocesses** use argv arrays only, with no `sh -c` around user input. Each command is allow-listed in the helper.
+9. **Transactional network changes** with an automatic rollback timer (ARCHITECTURE.md). On native, the address-reservation bootstrap (S13) must never delete host networks or reboot; it may only configure the mesh bridge.
+10. **No telemetry.** sysupgrade checks, Whisper downloads and package feeds are all off by default, with a pinned SHA-256 for the Whisper model.
+11. **Pin** openmanetd by commit and hash in packaging.

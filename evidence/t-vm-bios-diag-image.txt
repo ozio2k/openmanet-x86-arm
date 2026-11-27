@@ -1,0 +1,6 @@
+boot=legacy-BIOS
+omu,generic-x86-64
+86
+1
+Report written to /tmp/omu-halow-diag-20261126-140738.txt (RAM only; copy it off before rebooting).
+NOT FOUND on USB

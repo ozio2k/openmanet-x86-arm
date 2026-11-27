@@ -1,0 +1,69 @@
+===== vm1
+Active routing protocol configuration:
+ * bat0: BATMAN_V
+
+Selected routing algorithm (used when next batX interface is created):
+ => BATMAN_V
+
+Available routing algorithms:
+ * BATMAN_IV
+ * BATMAN_V
+[B.A.T.M.A.N. adv 2025.4-openwrt-2, MainIF/MAC: eth1/52:54:00:41:00:01 (bat0/ba:3e:51:2b:4d:d4 BATMAN_V)]
+         Neighbor   last-seen      speed           IF
+52:54:00:41:00:03    0.060s (        1.0) [      eth1]
+52:54:00:41:00:02    0.110s (        1.0) [      eth1]
+[B.A.T.M.A.N. adv 2025.4-openwrt-2, MainIF/MAC: eth1/52:54:00:41:00:01 (bat0/ba:3e:51:2b:4d:d4 BATMAN_V)]
+   Originator        last-seen ( throughput)  Nexthop           [outgoingIF]
+   52:54:00:41:00:02    0.370s (        0.8)  52:54:00:41:00:03 [      eth1]
+ * 52:54:00:41:00:02    0.370s (        1.0)  52:54:00:41:00:02 [      eth1]
+   52:54:00:41:00:03    0.020s (        0.8)  52:54:00:41:00:02 [      eth1]
+ * 52:54:00:41:00:03    0.020s (        1.0)  52:54:00:41:00:03 [      eth1]
+2 packets transmitted, 2 packets received, 0% packet loss
+2 packets transmitted, 0 packets received, 100% packet loss
+2 packets transmitted, 0 packets received, 100% packet loss
+===== vm2
+Active routing protocol configuration:
+ * bat0: BATMAN_V
+
+Selected routing algorithm (used when next batX interface is created):
+ => BATMAN_V
+
+Available routing algorithms:
+ * BATMAN_IV
+ * BATMAN_V
+[B.A.T.M.A.N. adv 2025.4-openwrt-2, MainIF/MAC: eth1/52:54:00:41:00:02 (bat0/fa:12:1e:9b:c3:72 BATMAN_V)]
+         Neighbor   last-seen      speed           IF
+52:54:00:41:00:03    0.160s (        1.0) [      eth1]
+52:54:00:41:00:01    0.480s (        1.0) [      eth1]
+[B.A.T.M.A.N. adv 2025.4-openwrt-2, MainIF/MAC: eth1/52:54:00:41:00:02 (bat0/fa:12:1e:9b:c3:72 BATMAN_V)]
+   Originator        last-seen ( throughput)  Nexthop           [outgoingIF]
+   52:54:00:41:00:01    0.900s (        0.8)  52:54:00:41:00:03 [      eth1]
+ * 52:54:00:41:00:01    0.900s (        1.0)  52:54:00:41:00:01 [      eth1]
+   52:54:00:41:00:03    0.100s (        0.8)  52:54:00:41:00:01 [      eth1]
+ * 52:54:00:41:00:03    0.100s (        1.0)  52:54:00:41:00:03 [      eth1]
+2 packets transmitted, 0 packets received, 100% packet loss
+2 packets transmitted, 2 packets received, 0% packet loss
+2 packets transmitted, 0 packets received, 100% packet loss
+===== vm3
+Active routing protocol configuration:
+ * bat0: BATMAN_V
+
+Selected routing algorithm (used when next batX interface is created):
+ => BATMAN_V
+
+Available routing algorithms:
+ * BATMAN_IV
+ * BATMAN_V
+[B.A.T.M.A.N. adv 2025.4-openwrt-2, MainIF/MAC: eth1/52:54:00:41:00:03 (bat0/4a:f0:2f:06:c1:e5 BATMAN_V)]
+         Neighbor   last-seen      speed           IF
+52:54:00:41:00:02    0.430s (        1.0) [      eth1]
+52:54:00:41:00:01    0.100s (        1.0) [      eth1]
+[B.A.T.M.A.N. adv 2025.4-openwrt-2, MainIF/MAC: eth1/52:54:00:41:00:03 (bat0/4a:f0:2f:06:c1:e5 BATMAN_V)]
+   Originator        last-seen ( throughput)  Nexthop           [outgoingIF]
+   52:54:00:41:00:01    0.990s (        0.8)  52:54:00:41:00:02 [      eth1]
+ * 52:54:00:41:00:01    0.990s (        1.0)  52:54:00:41:00:01 [      eth1]
+   52:54:00:41:00:02    0.480s (        0.8)  52:54:00:41:00:01 [      eth1]
+ * 52:54:00:41:00:02    0.480s (        1.0)  52:54:00:41:00:02 [      eth1]
+2 packets transmitted, 0 packets received, 100% packet loss
+2 packets transmitted, 0 packets received, 100% packet loss
+2 packets transmitted, 2 packets received, 0% packet loss

@@ -1,0 +1,28 @@
+# Source trees fetched by tools/fetch-sources.sh (separate git repositories)
+/upstream/
+/fork/
+# Build outputs, VM state, caches
+/images/
+/dist/
+/vm-run/
+/build-tests/
+/.home/
+__pycache__/
+*.pyc
+# Private working notes (never published)
+/notes/
+# Evidence that is host-specific or too large to be useful in git
+/evidence/t-hw-1-lsusb-host.txt
+/evidence/*.console.log
+/evidence/build/generic-x86-64-fork-20261126-005038.log
+
+# Release signing: only public keys and allowed_signers may be committed.
+/keys/*
+!/keys/README.md
+!/keys/allowed_signers
+!/keys/*.pub
+# Never commit private keys anywhere.
+*-ed25519
+*_ed25519
+*.key
+key-build

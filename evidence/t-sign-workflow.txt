@@ -1,0 +1,10 @@
+PASS  sign and verify a complete release
+PASS  tampered file is rejected
+PASS  tampered SHA256SUMS is rejected
+PASS  signing with a key not in keys/ refuses
+PASS  signing a release with a missing file refuses
+PASS  partial download verifies
+PASS  signature in another namespace is rejected
+PASS  signature by an unlisted key is rejected
+PASS  missing signature is rejected
+RESULT: signing workflow tests passed

@@ -1,0 +1,20 @@
+Successfully initialized wpa_supplicant
+Successfully initialized wpa_supplicant
+phys: phy2
+phy3
+== omumesh0
+	type mesh point
+	channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+Station 02:00:00:00:01:00 (on omumesh0)
+	mesh plink:	ESTAB
+	authorized:	yes
+	authenticated:	yes
+1
+== omumesh1
+	type mesh point
+	channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+Station 02:00:00:00:00:00 (on omumesh1)
+	mesh plink:	ESTAB
+	authorized:	yes
+	authenticated:	yes
+1

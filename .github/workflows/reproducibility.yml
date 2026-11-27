@@ -1,0 +1,101 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Reproducibility verification: build each board twice on two different
+# runners, from fresh checkouts, and compare the results file by file.
+#
+# The two builds are independent except for one deliberate input: the OpenWrt
+# package-signing key (key-build), which every build tree normally generates at
+# random and installs into /etc/opkg/keys. Build A's throwaway key is handed to
+# build B so that the only remaining differences are real ones. That key signs
+# nothing that is distributed and expires with the artifact after one day.
+#
+# Only text fingerprints (tools/rootfs-hashes.sh) leave the runners; the
+# images themselves are never uploaded.
+name: Reproducibility
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'   # weekly, Monday 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  OMU_GITHUB_OWNER: ${{ github.repository_owner }}
+
+jobs:
+  build-a:
+    name: Build A ${{ matrix.board }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [generic-x86-64, generic-armv8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Fetch pinned sources
+        run: tools/fetch-sources.sh
+      - name: Build container
+        run: podman build -t localhost/omu-build:ubuntu24.04 -f tools/Containerfile tools
+      - name: Clean build
+        run: tools/omu-container.sh env OMU_CLEAN=1 /work/tools/omu-build.sh ${{ matrix.board }}
+      - name: Fingerprint
+        run: |
+          mkdir -p out
+          tools/omu-container.sh /work/tools/rootfs-hashes.sh /work/images/build/${{ matrix.board }} > out/fingerprint-a.txt
+          cp fork/firmware/key-build fork/firmware/key-build.pub fork/firmware/key-build.ucert fork/firmware/key-build.ucert.revoke out/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: repro-a-${{ matrix.board }}
+          path: out/
+          retention-days: 1
+
+  build-b:
+    name: Build B ${{ matrix.board }} and compare
+    needs: build-a
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        board: [generic-x86-64, generic-armv8]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - name: Fetch pinned sources
+        run: tools/fetch-sources.sh
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: repro-a-${{ matrix.board }}
+          path: a
+      - name: Use build A's throwaway package key
+        run: cp a/key-build a/key-build.pub a/key-build.ucert a/key-build.ucert.revoke fork/firmware/
+      - name: Build container
+        run: podman build -t localhost/omu-build:ubuntu24.04 -f tools/Containerfile tools
+      - name: Clean build
+        run: tools/omu-container.sh env OMU_CLEAN=1 /work/tools/omu-build.sh ${{ matrix.board }}
+      - name: Compare
+        run: |
+          tools/omu-container.sh /work/tools/rootfs-hashes.sh /work/images/build/${{ matrix.board }} > fingerprint-b.txt
+          {
+            echo "== $(date -u +%FT%TZ) reproducibility, ${{ matrix.board }}, two runners, commit $GITHUB_SHA"
+            if diff -u a/fingerprint-a.txt fingerprint-b.txt; then
+              echo "RESULT: builds are bit-identical ($(grep -c . fingerprint-b.txt) entries)"
+            else
+              echo "RESULT: builds differ"; exit 1
+            fi
+          } | tee evidence-repro-${{ matrix.board }}.txt
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reproducibility-${{ matrix.board }}
+          path: evidence-repro-${{ matrix.board }}.txt
+          retention-days: 90

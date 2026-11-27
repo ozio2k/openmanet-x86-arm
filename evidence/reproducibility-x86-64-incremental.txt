@@ -1,0 +1,11 @@
+SAME   openmanet-24.10-1.8.1-x86-64-generic-kernel.bin  84f7eb77b3444bc634935ca097369a9e7e57dfa26bff8fb83b5ef74c0e3ddef6
+DIFF   openmanet-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz
+DIFF   openmanet-24.10-1.8.1-x86-64-generic-squashfs-combined.img.gz
+DIFF   openmanet-24.10-1.8.1-x86-64-generic-squashfs-rootfs.img.gz
+SAME   openmanet-24.10-1.8.1-x86-64-generic.manifest  1ce5c87b3556d39118838f44ee55bf0926fbb67d7df2548da3c5cbf6255d0213
+--- files that differ inside the root filesystem:
+Files A/usr/lib/opkg/info/libc.control and B/usr/lib/opkg/info/libc.control differ
+Files A/usr/lib/opkg/status and B/usr/lib/opkg/status differ
+Files A/usr/lib64/opkg/info/libc.control and B/usr/lib64/opkg/info/libc.control differ
+Files A/usr/lib64/opkg/status and B/usr/lib64/opkg/status differ
+RESULT: builds differ

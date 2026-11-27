@@ -1,0 +1,18 @@
+# OpenMANET Universal distribution clearance.
+#
+# One line per component whose redistribution in a binary release (firmware
+# images, or the corresponding-source tarball) depends on licence terms.
+# tools/release.sh refuses to assemble a release while any line says "open".
+# Only a maintainer changes a line to "cleared", and only with the evidence
+# recorded in docs/reports/LICENSE_CLEARANCE.md. Nothing here may be cleared by
+# assumption.
+#
+# Format: <id> <open|cleared|excluded> <component>: <summary>
+#
+C1 open go-alfred/openmanetd: go-alfred has no licence, and it compiles GPL-2.0-only alfred code into GPL-3.0 openmanetd. No compliant openmanetd binary can be distributed until resolved (LICENSE_CLEARANCE.md §1).
+C2 open GW16170-BCF: bcf_mm8108_m20_us.bin (Gateworks) has no stated redistribution terms anywhere public (LICENSE_CLEARANCE.md §2).
+C3 cleared Morse-firmware: mm8108b2-rl.bin and the morsemicro/azurewave BCFs under the Morse Micro Binary Distribution License; the licence text ships in the image and the release (§3).
+C4 excluded NetPrisma/Quectel BCFs: licence "Unknown" in morse-firmware WHENCE.md; not installed on generic boards (§3).
+C5 cleared linux-firmware/mt76/ath11k/regdb: every file in the image is "Redistributable" or permission-granted per WHENCE; the licence texts ship in the release LICENSES/ (§4).
+C6 excluded edgeport-firmware: WHENCE says "Allegedly GPLv2+, but no source visible"; removed from generic boards (§4).
+C7 cleared OpenWrt/OpenMANET GPL code: corresponding source is the release's sources tarball, made by tools/release.sh --sources (§5).

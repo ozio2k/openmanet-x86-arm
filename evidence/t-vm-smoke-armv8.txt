@@ -1,0 +1,24 @@
+== 2026-11-27T05:35:01Z smoke test of openmanet-24.10-1.8.1-armsr-armv8-generic-squashfs-combined-efi.img.gz sha256 70b80bb1ae6a5d9c285f808df4d6c774432360383b18d209d7aa66ebbf34d46f
+PASS  boots to a root shell
+PASS  release is OpenMANET 24.10
+      OpenMANET 24.10 1.8.1
+PASS  board id is omu,generic-armv8
+      omu,generic-armv8
+PASS  openmanetd is running (starts ~90 s after boot)
+      4691
+PASS  HaLow and mesh modules load
+      
+PASS  Morse chip-reset guard enabled
+      
+PASS  omu-halow-diag runs read-only
+      [0;0m/tmp/omu-halow-diag-20261127-053818.txt[m
+PASS  Morse licence texts installed
+      [0;0m/usr/share/licenses/mm8108-firmware/LICENSE[m
+      [0;0m/usr/share/licenses/morse-board-config/LICENSE.morsemicro[m
+PASS  no BCFs with unknown licence
+      
+PASS  gpsd is not pointed at the serial console
+      /dev/ttyACM0
+PASS  validation type recorded: virtual machine (aarch64, QEMU), not physical hardware
+      aarch64
+RESULT: smoke test PASSED

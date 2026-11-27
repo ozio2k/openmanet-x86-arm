@@ -1,0 +1,12 @@
+# OpenMANET Universal source lock.
+# Every build uses exactly these commits. tools/fetch-sources.sh clones them
+# into fork/<name>; tools/omu-build.sh then builds inside the container, where
+# the workspace is mounted at /work (packages/openmanetd/Makefile and
+# fork/firmware/feeds.conf refer to file:///work/fork/...).
+#
+# Format: <name> <fork-commit> <upstream-repo> <upstream-base-commit> <upstream-ref>
+# The fork repository is "$OMU_GIT_BASE/<name>.git" (see tools/fetch-sources.sh).
+OMU_VERSION=1.8.1-omu.1
+firmware   57b419c9f584a45dd1b2fa0b6a22cba892c68ff2 https://github.com/OpenMANET/firmware.git   641b69d121622298f90d55547d4c5c00b7614ba9 1.8.1
+packages   075ca4fdf0333644e9fc06aa3132af6c4a6ce47c https://github.com/OpenMANET/packages.git   22fef8b2ec3346ba2857dd06de438931cf49dd66 24.10
+openmanetd 64962e6837fa9bdaccee0434d171c21820e9a825 https://github.com/OpenMANET/openmanetd.git dc2e0bd356e037012acd5d11f6283b026ddfde0f main

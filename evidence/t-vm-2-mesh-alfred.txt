@@ -1,0 +1,28 @@
+===== vm1
+3 packets transmitted, 3 packets received, 0% packet loss
+3 packets transmitted, 3 packets received, 0% packet loss
+3 packets transmitted, 3 packets received, 0% packet loss
+alfred type 100 records: 0
+alfred type 102 records: 1
+alfred type 103 records: 3
+===== vm2
+3 packets transmitted, 3 packets received, 0% packet loss
+3 packets transmitted, 3 packets received, 0% packet loss
+3 packets transmitted, 3 packets received, 0% packet loss
+alfred type 100 records: 0
+alfred type 102 records: 3
+alfred type 103 records: 3
+===== vm3
+3 packets transmitted, 3 packets received, 0% packet loss
+3 packets transmitted, 3 packets received, 0% packet loss
+3 packets transmitted, 3 packets received, 0% packet loss
+alfred type 100 records: 0
+alfred type 102 records: 3
+alfred type 103 records: 3
+type 102: 3
+type 103: 3
+/usr/bin/tcpdump
+/usr/bin/nc
+BusyBox v1.36.1 (2025-06-23 20:40:36 UTC) multi-call binary.
+
+Usage: nc [IPADDR PORT]

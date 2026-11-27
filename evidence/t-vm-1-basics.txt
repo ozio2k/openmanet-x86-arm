@@ -1,0 +1,26 @@
+DISTRIB_TARGET='x86/64'
+DISTRIB_DESCRIPTION='OpenMANET 24.10 1.8.1'
+6.6.138
+qemu-standard-pc-q35-ich9-2009
+omu,generic-x86-64
+QEMU Standard PC (Q35 + ICH9, 2009)
+S08omu-morse-fix
+S11openmanet-opkg-key
+S99morse-boot-prints
+S99openmanetd
+4361 /usr/bin/openmanetd
+4296 /usr/sbin/alfred
+batman_adv            217088  0 
+cfg80211              380928 17 ath9k,batman_adv,ath9k_htc,ath9k_common,ath11k,ath10k_core,rt2x00lib,mt7915e,mt76x2_common,mt76x02_lib,mt7603e,mt76_connac_lib,mt76,morse,mac80211,ath,dot11ah
+dot11ah                94208  1 morse
+mac80211              745472 15 ath9k,rt2800usb,rt2800lib,ath9k_htc,ath11k,ath10k_core,rt2x00usb,rt2x00lib,mt7915e,mt76x2e,mt76x02_lib,mt7603e,mt76_connac_lib,mt76,morse
+morse                 466944  0 
+[0;0mbcf_aw_hm593.bin[m        [0;0mbcf_boardtype_0a02.bin[m  [0;0mbcf_mf08651_us.bin[m
+[0;0mbcf_aw_hm593_4v3.bin[m    [1;36mbcf_default.bin[m         [0;0mbcf_mf15457.bin[m
+[0;0mbcf_aw_hm677.bin[m        [0;0mbcf_failsafe.bin[m        [0;0mbcf_mf28551.bin[m
+[0;0mbcf_boardtype_0801.bin[m  [0;0mbcf_fgh100maamd.bin[m     [0;0mbcf_mm8108_m20_us.bin[m
+[0;0mbcf_boardtype_0802.bin[m  [0;0mbcf_fgh100mabmd.bin[m     [0;0mbcf_mm_hl1.bin[m
+[0;0mbcf_boardtype_0804.bin[m  [0;0mbcf_fgh100mhaamd.bin[m    [0;0mbcf_mm_hl1_4v3.bin[m
+[0;0mbcf_boardtype_0807.bin[m  [0;0mbcf_fgh100mjaamd.bin[m    [0;0mbcf_mm_hl2_ext.bin[m
+[1;36mbcf_boardtype_0808.bin[m  [0;0mbcf_mf08651_4v3_us.bin[m  [0;0mbcf_wcx040_fc.bin[m
+[0;0mbcf_boardtype_0a01.bin[m  [0;0mbcf_mf08651_jp.bin[m      [0;0mmm8108b2-rl.bin[m
