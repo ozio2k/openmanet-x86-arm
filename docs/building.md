@@ -40,7 +40,7 @@ tools/vm/smoke-test.sh fork/firmware/bin/targets/x86/64/*-squashfs-combined-efi.
 
 ## Reproducibility
 
-`tools/repro-test.sh <board> <target>` does two complete clean builds (`make clean`, then a full build) in the same tree and compares every artefact byte for byte with `tools/compare-builds.sh`. Result for this release (2026-11-27, `generic-x86-64`, `omu.lock` with firmware `57b419c9`, packages `075ca4fd` and openmanetd `64962e68`): **bit-identical**. The kernel, both combined images (`…-combined.img.gz` `a257c23f…`, `…-combined-efi.img.gz` `f1b3d4a2…`), the root filesystem and the manifest all match (`evidence/reproducibility-x86-64.txt`). ARMv8 has not had a reproducibility run.
+`tools/repro-test.sh <board> <target>` does two complete clean builds (`make clean`, then a full build) in the same tree and compares every artefact byte for byte with `tools/compare-builds.sh`. Result for this release (2026-11-27, `generic-x86-64`, `omu.lock` with firmware `11e1fdda`, packages `ab184151` and openmanetd `ac5463da`): **bit-identical**. The kernel, both combined images (`…-combined.img.gz` `948f48c9…`, `…-combined-efi.img.gz` `d0de62f2…`), the root filesystem and the manifest all match (`evidence/reproducibility-x86-64.txt`). ARMv8 has not had a reproducibility run.
 
 Two sources of non-determinism in upstream were found and fixed for the generic boards (firmware commit `67c1c23`):
 - **LuCI cache token:** a random token from `/dev/urandom` in every web template, now derived from the package version and `SOURCE_DATE_EPOCH`;

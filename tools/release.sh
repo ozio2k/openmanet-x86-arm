@@ -116,10 +116,18 @@ fwlic 'wireless-regdb-*.tar.*' wireless-regdb '*/LICENSE'
 if [ "$WITH_SOURCES" = 1 ]; then
   S="$OUT/openmanet-universal-$VERSION-sources"; mkdir -p "$S"
   git -C "$ROOT" archive --prefix=openmanet-universal/ -o "$S/openmanet-universal.tar" HEAD
+  # Clearance C2: the Gateworks GW16170 board file is not redistributed, so it
+  # is left out of the packages fork's archive as well as the images.
   grep -vE '^\s*(#|$|OMU_VERSION=)' "$ROOT/omu.lock" | while read -r name commit _; do
-    git -C "$ROOT/fork/$name" archive --prefix="$name/" -o "$S/$name.tar" "$commit"
+    git -C "$ROOT/fork/$name" archive --prefix="$name/" -o "$S/$name.tar" "$commit" -- . \
+      ':(exclude)morse-micro/mm8108-firmware/files/bcf_mm8108_m20_us.bin'
   done
-  tar -C "$FW" -cf "$S/openwrt-dl.tar" dl
+  # dl/ can hold source tarballs of earlier openmanetd pins (with go-alfred,
+  # clearance C1). Ship only the one the build used.
+  omd=$(awk '$1=="openmanetd"{print $2}' "$ROOT/omu.lock")
+  [ -f "$FW/dl/openmanetd-1.4.0-$omd.tar.zst" ] || { echo "dl/openmanetd tarball for $omd missing" >&2; exit 1; }
+  tar -C "$FW" --exclude='dl/openmanetd-*' -cf "$S/openwrt-dl.tar" dl
+  tar -C "$FW" -rf "$S/openwrt-dl.tar" "dl/openmanetd-1.4.0-$omd.tar.zst"
   tar -C "$OUT" -cf "$OUT/openmanet-universal-$VERSION-sources.tar" "$(basename "$S")"
   rm -rf "$S"
 fi

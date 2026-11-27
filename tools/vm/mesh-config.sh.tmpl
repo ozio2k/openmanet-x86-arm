@@ -5,4 +5,10 @@ uci set network.batmesh0=interface; uci set network.batmesh0.proto=batadv_hardif
 uci set network.ahwlan_dev=device; uci set network.ahwlan_dev.type=bridge; uci set network.ahwlan_dev.name=br-ahwlan; uci add_list network.ahwlan_dev.ports=bat0
 uci set network.ahwlan=interface; uci set network.ahwlan.proto=static; uci set network.ahwlan.device=br-ahwlan; uci set network.ahwlan.ipaddr=10.99.0.@N@; uci set network.ahwlan.netmask=255.255.255.0
 uci set system.@system[0].hostname=omu-vm@N@
-uci commit; /etc/init.d/system reload; /etc/init.d/network restart; sleep 8; /etc/init.d/openmanetd restart; echo CONFIGURED
+# Fixed test addresses: tell openmanetd's address-reservation worker this node
+# is already configured, so it does not re-address ahwlan and reboot.
+uci set openmanetd.config.dhcpconfigured=1
+# The mesh is a trusted segment, as on a configured node: put it in the lan
+# firewall zone, or the default input policy rejects ping and alfred's UDP.
+uci add_list firewall.@zone[0].network=ahwlan
+uci commit; /etc/init.d/system reload; /etc/init.d/network restart; /etc/init.d/firewall reload; sleep 8; /etc/init.d/openmanetd restart; echo CONFIGURED

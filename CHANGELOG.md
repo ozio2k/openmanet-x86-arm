@@ -25,7 +25,7 @@ First public release: an experimental, **source-only** alpha. No firmware images
   - a rootless build container;
   - source pinning (`omu.lock`, `tools/fetch-sources.sh`);
   - image policy checks;
-  - a QEMU smoke test;
+  - a QEMU smoke test, and a three-VM batman-adv mesh test that checks openmanetd's alfred records reach every node;
   - a reproducibility test;
   - release packaging with SHA-256 checksums and a corresponding-source bundle.
 - Release signing: OpenSSH signatures of `SHA256SUMS` with an offline maintainer key (`tools/sign-release.sh`, `tools/verify-release.sh`, `tools/new-signing-key.sh`), with a self-test (`tools/test-signing.sh`). No permanent key has been created yet.
@@ -44,6 +44,8 @@ First public release: an experimental, **source-only** alpha. No firmware images
 - **Security:** the Go toolchain moves from 1.26.4 to 1.26.11, and openmanetd's `golang.org/x/net` from 0.59.0 to 0.63.0 and `golang.org/x/crypto` from 0.57.0 to 0.59.0. This fixes the 27 known vulnerabilities `govulncheck` found in the openmanetd binary (S15). openmanetd's `go` directive is now 1.26.11, so older toolchains refuse to build it.
 - openmanetd submodules use HTTPS URLs, so source downloads work without SSH keys.
 - Generic images ship the Morse Micro licence texts and `WHENCE.md` with the firmware. They also leave out the NetPrisma and Quectel board files, whose licence Morse lists as unknown.
+- **openmanetd no longer uses go-alfred.** A new GPL-3.0 pure-Go client (`internal/alfredsock`) talks to the stock alfred daemon over its socket, so the binary no longer contains unlicensed or GPL-2.0-only code. Tested against the real alfred daemon.
+- **The Gateworks GW16170 board file is no longer shipped.** `omu-bcf` installs it from Gateworks on the device, with a SHA-256 check; a login notice and `omu-halow-diag` point to it.
 - Generic images leave out the Edgeport USB-serial firmware, whose licence terms ("Allegedly GPLv2+, but no source visible") cannot be met.
 - Releases bundle the licence texts of all third-party firmware in the images (linux-firmware, mt76, ath11k-firmware, wireless-regdb).
 - Generic images build reproducibly:
@@ -55,4 +57,4 @@ First public release: an experimental, **source-only** alpha. No firmware images
 - The GW16170 can draw more than a 500 mA USB 2.0 port supplies; repeated USB disconnects have been seen on a low-power PC. Use a powered USB hub.
 - A radio initialised by another OS needs a power cycle before OpenMANET can use it (`-110`).
 - Upstream security defaults are unchanged. See [`SECURITY.md`](SECURITY.md).
-- Firmware images cannot be distributed yet: go-alfred has no licence and combines GPL-2.0-only code into GPL-3.0 openmanetd (C1), and the GW16170 board file has no stated redistribution terms (C2). See `docs/reports/LICENSE_CLEARANCE.md`.
+- The GW16170 board file must be installed on each node with `omu-bcf` (it is not shipped; see `docs/install.md`, step 5).

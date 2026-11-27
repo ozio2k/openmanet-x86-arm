@@ -55,12 +55,25 @@ Writing to the wrong device destroys its data. `tools/hw/flash-stick.sh` in this
    passwd                                                        # set a root password
    uci set dhcp.lan.ignore=1; uci commit dhcp; /etc/init.d/dnsmasq restart   # only if you will join an existing LAN
    ```
-5. Check the radio:
+5. **Install the radio's board file** (Gateworks GW16170). Images don't include it, because Gateworks publishes it without redistribution terms. `omu-bcf` fetches it from Gateworks and checks its SHA-256:
+   ```sh
+   omu-bcf install --download   # needs internet access on the node
+   ```
+   If the node has no internet access, download the file on another computer and copy it over:
+   ```sh
+   # on your computer:
+   curl -LO https://raw.githubusercontent.com/Gateworks/gw-openwrt-packages/d1d23cd0059fbee84e8d5087b47d93213d8be587/gateworks/morse-micro/mm8108-firmware/files/bcf_mm8108_m20_us.bin
+   scp -O bcf_mm8108_m20_us.bin root@<node-ip>:/tmp/
+   # on the node:
+   omu-bcf install /tmp/bcf_mm8108_m20_us.bin
+   ```
+   Then **power-cycle the radio**: unplug it, or switch the computer off at the wall, and start it again. `omu-bcf status` shows whether the file is installed. The file is kept across `sysupgrade`.
+6. Check the radio:
    ```sh
    omu-halow-diag      # writes /tmp/omu-halow-diag-*.txt; read its "summary" section
    iw dev              # a wlh0 / mesh interface means the radio is up
    ```
-6. Open the web UI at `http://10.41.254.1:8080` from a computer on the same cable or switch, and run the setup wizard. Use the address the node got from your DHCP server instead if you turned its DHCP server off. After setup, the node may reboot once while it reserves its mesh address.
+7. Open the web UI at `http://10.41.254.1:8080` from a computer on the same cable or switch, and run the setup wizard. Use the address the node got from your DHCP server instead if you turned its DHCP server off. After setup, the node may reboot once while it reserves its mesh address.
 
 ## 5. Optional: install to the internal drive
 

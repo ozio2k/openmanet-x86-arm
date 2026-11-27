@@ -40,10 +40,19 @@ bad=$(cd "$R/lib/firmware/morse" && ls bcf_wcx040_fc.bin bcf_fgh100*.bin 2>/dev/
 bad=$(ls -d "$R"/lib/firmware/edgeport 2>/dev/null | sed "s|$R||" || true)
 [ -z "$bad" ] && pass "no firmware with unmeetable licence terms (edgeport)" || fail "firmware with unmeetable licence terms shipped: $bad"
 # 3. HaLow radio support for the generic boards.
-for f in lib/firmware/morse/mm8108b2-rl.bin lib/firmware/morse/bcf_mm8108_m20_us.bin \
+for f in lib/firmware/morse/mm8108b2-rl.bin usr/sbin/omu-bcf \
          usr/sbin/omu-halow-diag etc/board.d/99_omu_board_id etc/init.d/omu-morse-fix usr/bin/openmanetd; do
   [ -e "$R/$f" ] && pass "present: /$f" || fail "missing: /$f"
 done
+# 3b. Licence clearance C2: the Gateworks GW16170 board file has no stated
+# redistribution terms, so it must not ship; only the link omu-bcf fills in.
+if [ -f "$R/lib/firmware/morse/bcf_mm8108_m20_us.bin" ]; then fail "Gateworks GW16170 board file is shipped (clearance C2)"
+elif [ -L "$R/lib/firmware/morse/bcf_boardtype_0808.bin" ]; then pass "GW16170 board file not shipped; bcf_boardtype_0808.bin link waits for omu-bcf"
+else fail "bcf_boardtype_0808.bin link missing"; fi
+# 3c. Licence clearance C1: openmanetd must not contain go-alfred or alfred's
+# GPL-2.0 C sources (they arrive only through go-alfred).
+if grep -aqE 'github.com/openmanet/go-alfred|go_alfred_' "$R/usr/bin/openmanetd"; then fail "openmanetd contains go-alfred (clearance C1)"
+else pass "openmanetd contains no go-alfred code"; fi
 ko=$(find "$R/lib/modules" -name morse.ko | head -1)
 if [ -n "$ko" ] && grep -aq "OMU: chip did not answer USB commands" "$ko"; then pass "morse.ko carries the USB timeout hint"; else fail "morse.ko missing or without the USB timeout hint"; fi
 # 4. No private keys or build-host paths in the root filesystem.

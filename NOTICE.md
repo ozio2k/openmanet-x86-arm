@@ -12,9 +12,9 @@ OpenMANET Universal is an **unofficial** derivative of OpenMANET. It is not affi
 | Morse Micro driver (`morse_driver` mm8108-2.0.0) | <https://github.com/MorseMicro> | GPL-2.0 |
 | Morse Micro firmware and board configuration files | <https://github.com/MorseMicro/morse-firmware> (mm8108-2.0.0) | **Proprietary:** Morse Micro Binary Distribution License Agreement, see below |
 | Morse Micro OpenWrt feed (`morse-feed`) | <https://github.com/MorseMicro/morse-feed> | GPL-2.0 |
-| Gateworks GW16170 board configuration file (`bcf_mm8108_m20_us.bin`) | Gateworks, as published in <https://github.com/Gateworks/gw-openwrt-packages> and OpenMANET packages | **No licence stated by the publisher.** Not cleared for redistribution: no image containing it is published (see `docs/reports/LICENSE_CLEARANCE.md`, item C2) |
+| Gateworks GW16170 board configuration file (`bcf_mm8108_m20_us.bin`) | Gateworks, <https://github.com/Gateworks/gw-openwrt-packages> | No licence stated by the publisher. **Not included** in OpenMANET Universal images or source bundles; users install it from Gateworks with `omu-bcf` (`docs/reports/LICENSE_CLEARANCE.md`, C2) |
 | batman-adv, batctl, alfred | <https://www.open-mesh.org> | GPL-2.0 |
-| go-alfred | <https://github.com/OpenMANET> | **No licence file.** Embeds GPL-2.0-only alfred sources in GPL-3.0 openmanetd. Not cleared for binary redistribution (`docs/reports/LICENSE_CLEARANCE.md`, item C1) |
+| alfred client in openmanetd (`internal/alfredsock`) | This project, in the openmanetd fork | GPL-3.0-only. Replaces go-alfred, which had no licence and embedded GPL-2.0-only alfred sources; go-alfred is no longer used (`docs/reports/LICENSE_CLEARANCE.md`, C1) |
 | Third-party device firmware (linux-firmware, mt76, ath11k-firmware, wireless-regdb) | <https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git> and the respective projects | Redistributable under the per-vendor licences named in linux-firmware's `WHENCE`; the texts are attached to every release in `LICENSES/`. The Edgeport firmware ("Allegedly GPLv2+, but no source visible") is not included. |
 | LuCI (OpenMANET fork) | <https://github.com/OpenMANET/luci> | Apache-2.0 |
 | Go module dependencies of openmanetd | listed in openmanetd's `go.sum` | Mostly MIT, BSD-3-Clause and Apache-2.0 |

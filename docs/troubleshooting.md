@@ -28,6 +28,14 @@ OMU: chip did not answer USB commands (-ETIMEDOUT) ...
 
 **Fix:** power the computer off at the wall, or unplug the radio, then boot **straight** into OpenMANET.
 
+## Radio found, but no HaLow interface: board file missing
+
+```
+Direct firmware load for morse/bcf_boardtype_0808.bin failed with error -2
+morse_usb ...: BCF morse/bcf_boardtype_0808.bin not found
+```
+or a login message saying "HaLow radio found, but its board file is not installed". Images don't ship the GW16170 board file (see [install, step 5](install.md#4-first-boot)). Run `omu-bcf status`, then `omu-bcf install --download` (or `omu-bcf install <file>`), and power-cycle the radio.
+
 ## The radio keeps disconnecting
 
 ```

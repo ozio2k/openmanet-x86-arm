@@ -2,7 +2,7 @@
 
 OpenMANET Universal builds [OpenMANET](https://github.com/OpenMANET) — the Wi-Fi HaLow (802.11ah) mesh radio firmware based on OpenWrt — for **generic x86-64 and ARMv8 computers** with a USB-attached Morse Micro MM8108 radio, such as the Gateworks GW16170. Upstream OpenMANET targets Raspberry Pi and a few embedded boards; this project adds two generic boards and keeps everything else as upstream ships it.
 
-> **Status: experimental alpha, source only.** This project publishes source code and build tooling. It does **not** publish firmware images yet: two components inside every image are not yet cleared for redistribution (see [Distribution status](#distribution-status)), and no sustained HaLow radio link has been shown on generic hardware. You can build images yourself for your own use ([`docs/building.md`](docs/building.md)). Do not deploy this where a working radio link matters.
+> **Status: experimental alpha.** Source code and build tooling are published. Firmware images are cleared for redistribution (see [Distribution status](#distribution-status)), but no sustained HaLow radio link has been shown on generic hardware yet. Do not deploy this where a working radio link matters.
 >
 > This is an **unofficial, independent** project. It is not affiliated with or endorsed by the OpenMANET project, OpenWrt, Morse Micro or Gateworks. "OpenMANET Universal" is a provisional name ([name review](docs/reports/NAME_REVIEW.md)).
 
@@ -40,7 +40,7 @@ See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) for the full plan and [`docs/hardwa
 | Item | Status |
 |---|---|
 | Source code (this repository and three forks) | Published (source-only alpha) |
-| Firmware images | **Not distributed.** Blocked by two licensing items: **C1**, go-alfred has no licence and combines GPL-2.0-only code into GPL-3.0 openmanetd; **C2**, the Gateworks GW16170 board file has no stated redistribution terms. See [`docs/reports/LICENSE_CLEARANCE.md`](docs/reports/LICENSE_CLEARANCE.md). `tools/release.sh` and CI enforce this. |
+| Firmware images | **Licensing cleared:** openmanetd no longer contains go-alfred (C1 resolved), and the Gateworks GW16170 board file is not shipped; you install it from Gateworks with `omu-bcf` (C2). See [`docs/reports/LICENSE_CLEARANCE.md`](docs/reports/LICENSE_CLEARANCE.md). Published images appear on the [Releases page](https://github.com/ozio2k/firmware/releases). |
 | Release signatures | Tooling ready; no permanent release key yet ([`keys/README.md`](keys/README.md)) |
 
 ## Known issues

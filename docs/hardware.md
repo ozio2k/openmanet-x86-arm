@@ -19,7 +19,7 @@ Support levels:
 
 | Radio | Interface | Level | Notes |
 |---|---|---|---|
-| **Gateworks GW16170** (Morse Micro MM8108), via a USB adapter | USB, ID `325b:8100` | **Target radio**; physical results not yet published | **Use a powered USB hub**: at up to 27 dBm the radio can draw more than a 500 mA port supplies. If another OS initialised it, power-cycle it first ([troubleshooting](troubleshooting.md#probe-failed-with-error--110)). |
+| **Gateworks GW16170** (Morse Micro MM8108), via a USB adapter | USB, ID `325b:8100` | **Target radio**; physical results not yet published | Images don't include its board file: install it once with `omu-bcf install --download` ([install, step 5](install.md#4-first-boot)). **Use a powered USB hub**: at up to 27 dBm the radio can draw more than a 500 mA port supplies. If another OS initialised it, power-cycle it first ([troubleshooting](troubleshooting.md#probe-failed-with-error--110)). |
 | Other MM8108 USB modules | USB | **Expected**, if they enumerate as `325b:8100` and use a board file shipped in the image | Board files with unknown licences (NetPrisma, Quectel) are not shipped |
 | Seeed Wio-WM6108 / WM1302 HAT (MM6108) | SPI or SDIO | **Unsupported** on PCs | Needs an SPI or SDIO bus with GPIO lines, which PCs don't expose; the MM6108 driver is not built into the generic images. Use upstream's Raspberry Pi MM6108 images. |
 | PCIe or M.2 HaLow cards | PCIe | **Unsupported** | The Morse driver has no PCIe front end. M.2/mini-PCIe cards work only if the card wires the chip to the slot's USB pins and you use a USB adapter. |

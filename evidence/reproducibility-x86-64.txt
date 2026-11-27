@@ -1,8 +1,8 @@
-clean build 1 done: f1b3d4a28457abb5eea69d9e127f842c980cf469c117256569bd859a0434f9e6 *openmanet-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz
-clean build 2 done: f1b3d4a28457abb5eea69d9e127f842c980cf469c117256569bd859a0434f9e6 *openmanet-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz
-SAME   openmanet-24.10-1.8.1-x86-64-generic-kernel.bin  84f7eb77b3444bc634935ca097369a9e7e57dfa26bff8fb83b5ef74c0e3ddef6
-SAME   openmanet-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz  f1b3d4a28457abb5eea69d9e127f842c980cf469c117256569bd859a0434f9e6
-SAME   openmanet-24.10-1.8.1-x86-64-generic-squashfs-combined.img.gz  a257c23f5e47713f7ccf20dc900873eb2ddd67cf1fa781674bdc470e0bff5204
-SAME   openmanet-24.10-1.8.1-x86-64-generic-squashfs-rootfs.img.gz  4f349aed70735623e2ac3e207e18cb91b5259ac4b455bb3d817df77b4329169d
-SAME   openmanet-24.10-1.8.1-x86-64-generic.manifest  25f10a04da1dcd050e42204ad0bfb5b5d39eddf962f347a9a002fa3ff51ba4fa
+clean build 1 done: d0de62f2c651289e7718275af2066cc988284e78a55ea082c06afaeee156f861 *openmanet-universal-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz
+clean build 2 done: d0de62f2c651289e7718275af2066cc988284e78a55ea082c06afaeee156f861 *openmanet-universal-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz
+SAME   openmanet-universal-24.10-1.8.1-x86-64-generic-kernel.bin  84f7eb77b3444bc634935ca097369a9e7e57dfa26bff8fb83b5ef74c0e3ddef6
+SAME   openmanet-universal-24.10-1.8.1-x86-64-generic-squashfs-combined-efi.img.gz  d0de62f2c651289e7718275af2066cc988284e78a55ea082c06afaeee156f861
+SAME   openmanet-universal-24.10-1.8.1-x86-64-generic-squashfs-combined.img.gz  948f48c93ab57345c6b191a99927ebf8e2859e0a8f945a6ee84b1eb1b38c74af
+SAME   openmanet-universal-24.10-1.8.1-x86-64-generic-squashfs-rootfs.img.gz  0c618145d7932e34b6e3d30e4dd3968a4bdf67223570e3663207224a07a9916e
+SAME   openmanet-universal-24.10-1.8.1-x86-64-generic.manifest  88bb36ac160ad780663efb562412099f57feac800739302c70361adc0f476019
 RESULT: builds are bit-identical

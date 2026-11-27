@@ -1,6 +1,6 @@
 # Licence clearance for binary distribution
 
-Status: 2026-11-27. This is an engineering analysis, not legal advice. Where it says a component "cannot be distributed", it means we have found no permission that covers it, so we do not assume one. A maintainer, with legal advice where needed, decides when an item is cleared.
+Status: 2026-11-27 (C1 resolved and C2 excluded on the same day; see the **Resolution** subsections). This is an engineering analysis, not legal advice. Where it says a component "cannot be distributed", it means we have found no permission that covers it, so we do not assume one. A maintainer, with legal advice where needed, decides when an item is cleared.
 
 The machine-readable list is [`tools/distribution-clearance.txt`](../../tools/distribution-clearance.txt). `tools/release.sh` refuses to build a release while any line in it says `open`, and the CI build uploads no firmware until a maintainer sets the repository variable `OMU_DISTRIBUTION_CLEARED`.
 
@@ -8,13 +8,13 @@ The machine-readable list is [`tools/distribution-clearance.txt`](../../tools/di
 
 | ID | Component | Status | Blocks the source-only alpha? | Blocks images? |
 |---|---|---|---|---|
-| C1 | go-alfred, and the openmanetd binary that contains it | 🔴 **Open** | No | **Yes** |
-| C2 | Gateworks GW16170 board file `bcf_mm8108_m20_us.bin` | 🔴 **Open** | No | **Yes** |
+| C1 | go-alfred, and the openmanetd binary that contained it | ✅ **Resolved:** go-alfred replaced by our own GPL-3.0 client | — | No |
+| C2 | Gateworks GW16170 board file `bcf_mm8108_m20_us.bin` | ⛔ **Excluded:** not shipped; the user installs it from Gateworks (`omu-bcf`) | — | No |
 | C3 | Morse Micro firmware and the Morse/AzureWave BCFs | ✅ Cleared | — | No |
 | C4 | NetPrisma and Quectel BCFs | ⛔ Excluded from generic images | — | No |
 | C5 | linux-firmware, mt76, ath11k and wireless-regdb files in the image | ✅ Cleared, licence texts bundled | — | No |
 | C6 | Edgeport USB-serial firmware | ⛔ Excluded from generic images | — | No |
-| C7 | OpenWrt and OpenMANET GPL code | ✅ Cleared via the corresponding-source tarball | — | No (once C1 and C2 are resolved) |
+| C7 | OpenWrt and OpenMANET GPL code | ✅ Cleared via the corresponding-source tarball (which leaves out the C2 file and stale go-alfred tarballs) | — | No |
 
 **What the source-only alpha distributes:** this repository plus three GitHub forks (firmware, packages and openmanetd) made with GitHub's Fork button. The forks contain upstream's public history plus our commits. Our commits add no third-party binaries. go-alfred is referenced only as a git submodule pointer to `OpenMANET/go-alfred`; we copy none of its code. The GW16170 BCF is already in upstream `OpenMANET/packages`; a GitHub fork shows it under the licence the uploader grants GitHub's users to fork public repositories (GitHub Terms of Service, section D.5). We do not copy it anywhere else. The alpha does **not** publish firmware images or a source tarball, and both would contain C1 and C2.
 
@@ -43,6 +43,18 @@ The machine-readable list is [`tools/distribution-clearance.txt`](../../tools/di
 | R2. Licence from the authors | The go-alfred authors add a licence, and openmanetd's copyright holders make the combination distributable (for example by removing the in-process alfred code, or by licensing terms compatible with GPL-2.0-only). | No. It needs upstream, and the maintainer has chosen not to contact them for now. |
 | R3. Build without go-alfred | Disable openmanetd's alfred features. This loses node, gateway and address-reservation data, which are core OpenMANET functions. | Yes, but not useful. |
 
+### Resolution (option R1, 2026-11-27)
+
+- **openmanetd `ac5463da`** removes go-alfred: the `internal/alfred` submodule, the `go.mod` requirement and its `replace`. A new package, `internal/alfredsock` (package name `alfred`, GPL-3.0-only), implements the client side of alfred's UNIX-socket protocol (*request* and *set*) in pure Go.
+- **Provenance.** Written from the packet layout in alfred's MIT-licensed `packet.h`, and from the daemon's observable replies on its socket (a raw dump of one reply; see the commit). No code from alfred's GPL-2.0 sources or from go-alfred was used. Only go-alfred's exported names and signatures (`Record`, `Client`, `ReadClient`, `WriteClient`, `ReadWriteClient`, `NewClient`, `WithSocketPath`), read with `go doc`, were matched so call sites stay unchanged. Written with AI assistance (see `AI_DISCLOSURE.md`); a human should review it before it is offered upstream.
+- **Behaviour.** The stock OpenWrt `alfred` daemon (GPL-2.0) still runs as a separate program, as before. openmanetd now talks to it only over its socket.
+- **Evidence:**
+  - unit tests (fake daemon, race detector) and openmanetd's full suite, 43 packages: `evidence/openmanetd-test-alfredsock.log`;
+  - interoperability with the **real** alfred daemon (2024.0) in both directions: `evidence/t-alfredsock-interop.txt`;
+  - on the OpenWrt image (alfred 2025.4), the smoke test checks that openmanetd's records appear in the daemon;
+  - `tools/check-image.sh` fails if the binary contains go-alfred;
+  - every Go module compiled into openmanetd has a GPL-3.0-compatible licence (MIT, BSD, Apache-2.0, ISC, Unlicense): `evidence/openmanetd-go-module-licences.txt`.
+
 ## 2. Gateworks GW16170 board file (C2)
 
 ### Facts
@@ -64,6 +76,13 @@ No public source gives permission to redistribute this file. It is plausible tha
 | **B1. Bring your own BCF** (recommended for the first image release) | Build images without the GW16170 BCF. `omu-halow-diag` and the docs then tell the user how to copy the file from Gateworks' own source (their feed or their support) to `/lib/firmware/morse/`. Because the user fetches it, we never redistribute it. Small change: drop one `INSTALL_DATA` line in our packages fork and add a diagnostic hint. |
 | B2. Written terms from Gateworks | Gateworks confirms the licence for the file, for example by adding a `LICENSE` that covers `files/`. This needs contact with Gateworks; the maintainer has chosen not to make it for now. |
 | B3. Morse publishes it | If Morse adds a Gateworks BCF with a licence to `morse-firmware`, as it has for AzureWave, use that copy. Re-check this at each Morse release. |
+
+### Resolution (option B1, "bring your own BCF", 2026-11-27)
+
+- **packages `46ff0344`** adds the build option `CONFIG_MM8108_FIRMWARE_GW_BCF` to `mm8108-firmware`. It defaults to on, so upstream boards are unchanged. **firmware `08b55259`** turns it off for both generic boards. Generic images then contain only the link `bcf_boardtype_0808.bin → bcf_mm8108_m20_us.bin`, and no file.
+- `omu-bcf` (in `bsp-generic-pc`) installs the file on the device. It downloads it from Gateworks' own repository at the commit our build pins (`raw.githubusercontent.com/Gateworks/gw-openwrt-packages/d1d23cd…/…/bcf_mm8108_m20_us.bin`), or takes a copy the user already has. It refuses any file whose SHA-256 isn't `7fdc1f9e…e1e2`, and it keeps the file across `sysupgrade`. A login notice and `omu-halow-diag` point to it when a radio is present without the file.
+- Because the user fetches the file from Gateworks, this project never redistributes it. `tools/check-image.sh` fails if an image contains it, and `tools/release.sh --sources` leaves it out of the source tarball.
+- The file still exists in the history of the `packages` fork, which is GitHub's copy of upstream `OpenMANET/packages` and is covered by GitHub's fork terms. It is not copied anywhere else.
 
 ## 3. Morse Micro firmware and BCFs (C3, C4)
 
@@ -95,7 +114,7 @@ Every one of the 125 files under `/lib/firmware` in the x86-64 image was matched
 
 ## 5. GPL corresponding source (C7)
 
-`tools/release.sh --sources` builds the corresponding source: `git archive` of every pinned fork and of this repository, plus the OpenWrt `dl/` directory. That covers every upstream tarball, the openmanetd tarball with its submodules, and the Go module cache. The tarball is attached to the same release as the images (GPL-3.0 §6(d), GPL-2.0 §3(a)). It contains go-alfred and the GW16170 BCF too, so it is subject to C1 and C2 like the images.
+`tools/release.sh --sources` builds the corresponding source: `git archive` of every pinned fork and of this repository, plus the OpenWrt `dl/` directory. That covers every upstream tarball, the openmanetd tarball with its submodules, and the Go module cache. The tarball is attached to the same release as the images (GPL-3.0 §6(d), GPL-2.0 §3(a)). Since C1 and C2 were resolved, it leaves out the GW16170 BCF (excluded from the packages fork's archive) and any older openmanetd tarballs in `dl/` that still contained go-alfred. Only the pinned openmanetd source is included.
 
 ## 6. Re-checking
 
