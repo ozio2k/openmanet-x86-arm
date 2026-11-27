@@ -1,4 +1,4 @@
-# OpenMANET Universal: generic ARMv8 (UEFI/SystemReady, armsr target), USB HaLow.
+# OpenMANET x86-ARM: generic ARMv8 (UEFI/SystemReady, armsr target), USB HaLow.
 CONFIG_TARGET_armsr=y
 CONFIG_TARGET_armsr_armv8=y
 CONFIG_TARGET_armsr_armv8_DEVICE_generic=y
@@ -8,7 +8,7 @@ CONFIG_GRUB_EFI_IMAGES=y
 CONFIG_TARGET_ROOTFS_SQUASHFS=y
 CONFIG_TARGET_ROOTFS_EXT4FS=n
 CONFIG_TARGET_IMAGES_GZIP=y
-CONFIG_VERSION_MANUFACTURER="OpenMANET Universal"
+CONFIG_VERSION_MANUFACTURER="OpenMANET x86-ARM"
 CONFIG_VERSION_PRODUCT="Generic ARMv8"
 
 # Morse Micro MM8108 over USB (e.g. Gateworks GW16170). SPI/SDIO HaLow
@@ -68,7 +68,7 @@ CONFIG_PACKAGE_kmod-9pnet=n
 # Reproducible builds: fixed kernel build identity (otherwise the build
 # host name and user are embedded in the kernel version string).
 CONFIG_KERNEL_BUILD_USER="openmanet"
-CONFIG_KERNEL_BUILD_DOMAIN="openmanet-universal"
+CONFIG_KERNEL_BUILD_DOMAIN="openmanet-x86-arm"
 # USB Inside Out Edgeport serial firmware: linux-firmware WHENCE says "Allegedly
 # GPLv2+, but no source visible", so it cannot be redistributed with source.
 # Upstream boards/common/kmods_diffconfig selects it; leave it out here.
@@ -77,9 +77,9 @@ CONFIG_KERNEL_BUILD_DOMAIN="openmanet-universal"
 # Gateworks GW16170 board file: no stated redistribution terms, so it is not
 # shipped; the user installs it from Gateworks with omu-bcf (bsp-generic-pc).
 # CONFIG_MM8108_FIRMWARE_GW_BCF is not set
-# Identify images as OpenMANET Universal, not as upstream OpenMANET releases.
+# Identify images as OpenMANET x86-ARM, not as upstream OpenMANET releases.
 # The version code stays 1.8.1 so openmanetd parses DISTRIB_DESCRIPTION as before.
-CONFIG_VERSION_DIST="OpenMANET Universal"
-CONFIG_VERSION_HOME_URL="https://github.com/ozio2k/firmware"
-CONFIG_VERSION_BUG_URL="https://github.com/ozio2k/firmware/issues"
-CONFIG_VERSION_SUPPORT_URL="https://github.com/ozio2k/firmware/tree/omu/project/docs"
+CONFIG_VERSION_DIST="OpenMANET x86-ARM"
+CONFIG_VERSION_HOME_URL="https://github.com/ozio2k/openmanet-x86-arm"
+CONFIG_VERSION_BUG_URL="https://github.com/ozio2k/openmanet-x86-arm/issues"
+CONFIG_VERSION_SUPPORT_URL="https://github.com/ozio2k/openmanet-x86-arm/tree/omu/project/docs"

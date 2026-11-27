@@ -4,7 +4,7 @@
    endef
  endif
  
-+# OpenMANET Universal: derive the cache-busting token from the package
++# OpenMANET x86-ARM: derive the cache-busting token from the package
 +# version and SOURCE_DATE_EPOCH instead of /dev/urandom, so identical
 +# sources produce identical images (reproducible builds).
  define SubstituteVersion

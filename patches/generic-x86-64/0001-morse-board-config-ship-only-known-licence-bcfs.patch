@@ -14,7 +14,7 @@
  	$(INSTALL_DIR) $(1)/lib/firmware/morse
  
 -	find $(PKG_BUILD_DIR)/bcf -name "*.bin" -exec $(INSTALL_DATA) {} $(1)/lib/firmware/morse/ \;
-+	# OpenMANET Universal: install only BCFs whose licence is known.
++	# OpenMANET x86-ARM: install only BCFs whose licence is known.
 +	# morse-firmware WHENCE.md lists bcf/netprisma and bcf/quectel as
 +	# "License: Unknown", so they are not redistributed in these images.
 +	find $(PKG_BUILD_DIR)/bcf/morsemicro $(PKG_BUILD_DIR)/bcf/azurewave -name "*.bin" -exec $(INSTALL_DATA) {} $(1)/lib/firmware/morse/ \;
