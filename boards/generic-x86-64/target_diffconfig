@@ -89,3 +89,9 @@ CONFIG_KERNEL_BUILD_DOMAIN="openmanet-universal"
 # Gateworks GW16170 board file: no stated redistribution terms, so it is not
 # shipped; the user installs it from Gateworks with omu-bcf (bsp-generic-pc).
 # CONFIG_MM8108_FIRMWARE_GW_BCF is not set
+# Identify images as OpenMANET Universal, not as upstream OpenMANET releases.
+# The version code stays 1.8.1 so openmanetd parses DISTRIB_DESCRIPTION as before.
+CONFIG_VERSION_DIST="OpenMANET Universal"
+CONFIG_VERSION_HOME_URL="https://github.com/ozio2k/firmware"
+CONFIG_VERSION_BUG_URL="https://github.com/ozio2k/firmware/issues"
+CONFIG_VERSION_SUPPORT_URL="https://github.com/ozio2k/firmware/tree/omu/project/docs"
