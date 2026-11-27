@@ -74,3 +74,6 @@ CONFIG_KERNEL_BUILD_DOMAIN="openmanet-universal"
 # Upstream boards/common/kmods_diffconfig selects it; leave it out here.
 # CONFIG_PACKAGE_kmod-usb-serial-edgeport is not set
 # CONFIG_PACKAGE_edgeport-firmware is not set
+# Gateworks GW16170 board file: no stated redistribution terms, so it is not
+# shipped; the user installs it from Gateworks with omu-bcf (bsp-generic-pc).
+# CONFIG_MM8108_FIRMWARE_GW_BCF is not set
