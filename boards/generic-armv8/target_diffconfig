@@ -69,3 +69,8 @@ CONFIG_PACKAGE_kmod-9pnet=n
 # host name and user are embedded in the kernel version string).
 CONFIG_KERNEL_BUILD_USER="openmanet"
 CONFIG_KERNEL_BUILD_DOMAIN="openmanet-universal"
+# USB Inside Out Edgeport serial firmware: linux-firmware WHENCE says "Allegedly
+# GPLv2+, but no source visible", so it cannot be redistributed with source.
+# Upstream boards/common/kmods_diffconfig selects it; leave it out here.
+# CONFIG_PACKAGE_kmod-usb-serial-edgeport is not set
+# CONFIG_PACKAGE_edgeport-firmware is not set
