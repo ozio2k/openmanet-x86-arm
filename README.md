@@ -2,6 +2,8 @@
 
 OpenMANET x86-ARM builds [OpenMANET](https://github.com/OpenMANET) — the Wi-Fi HaLow (802.11ah) mesh radio firmware based on OpenWrt — for **generic x86-64 and ARMv8 computers** with a USB-attached Morse Micro MM8108 radio, such as the Gateworks GW16170. Upstream OpenMANET targets Raspberry Pi and a few embedded boards; this project adds two generic boards and keeps everything else as upstream ships it.
 
+> ⚠️ **This project was vibe coded. Use it at your own risk.** It comes with no warranty of any kind (see the GPL licences). Review and test it yourself before relying on it.
+
 > **Status: experimental alpha.** Source code and build tooling are published. Firmware images are cleared for redistribution (see [Distribution status](#distribution-status)), but no sustained HaLow radio link has been shown on generic hardware yet. Do not deploy this where a working radio link matters.
 >
 > This is an **unofficial, independent** project. It is not affiliated with or endorsed by the OpenMANET project, OpenWrt, Morse Micro or Gateworks. "OpenMANET x86-ARM" is a provisional name ([name review](docs/reports/NAME_REVIEW.md)).

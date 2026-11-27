@@ -1,5 +1,7 @@
 # Installing OpenMANET x86-ARM
 
+> ⚠️ **This project was vibe coded. Use it at your own risk.** It comes with no warranty of any kind (see the GPL licences). Review and test it yourself before relying on it.
+
 > **Before you start:** read [`SECURITY.md`](../SECURITY.md#before-you-connect-a-node-to-a-network). A fresh node runs a DHCP server on its Ethernet port and has no root password. **Do not plug it into your home or office network until you have changed that.**
 
 > **Experimental alpha.** Download the images from the [Releases page](https://github.com/ozio2k/openmanet-x86-arm/releases); their names start with `openmanet-x86-arm-1.8.1-omu.1-…`. Or build one yourself with [`building.md`](building.md); the files are then in `images/build/<board>/` and their names start with `openmanet-x86-arm-24.10-1.8.1-…`. The steps below apply to both. No sustained HaLow radio link has been shown on generic hardware yet.
