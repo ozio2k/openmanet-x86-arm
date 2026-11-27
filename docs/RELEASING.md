@@ -43,7 +43,7 @@ No release is built while a licensing item is open:
    - `tools/vm/smoke-test.sh` on the x86-64 UEFI image;
    - `tools/repro-test.sh generic-x86-64 x86/64`, which must report "bit-identical".
 4. Rerun the hardware tests that the release notes claim. Every claim in the notes links to evidence.
-5. Tag the same version (`v<version>`) in each fork at its locked commit, and in this repository. Create `omu/<upstream-version>` in each fork if it doesn't exist.
+5. Tag the version at each fork's locked commit and in this repository: `v<version>` in this repository (the release tag) and in the packages and openmanetd forks, and `firmware-v<version>` in the firmware fork, because this repository's `omu/project` branch lives in the same GitHub repository. Create `omu/<upstream-version>` in each fork if it doesn't exist.
 6. Push the tags. The **Build firmware** workflow builds both boards, assembles the release with `tools/release.sh --sources`, and creates a **draft** GitHub release with every file attached.
 7. A maintainer downloads the draft's files, checks them against a local clean build of the same tag (`tools/compare-builds.sh`, or compare the two `tools/rootfs-hashes.sh` fingerprints), and reads the notes.
 8. The maintainer signs locally: `tools/sign-release.sh <folder with the draft's files>`. The script refuses unless every file in `SHA256SUMS` is present and matches, then verifies its own signature. Upload `SHA256SUMS.sig` to the draft (`gh release upload v<version> SHA256SUMS.sig`).

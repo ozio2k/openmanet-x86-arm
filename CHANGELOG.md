@@ -6,9 +6,9 @@ All notable changes to OpenMANET Universal are recorded here. The format follows
 
 Nothing yet.
 
-## [1.8.1-omu.1] - unreleased (source-only alpha)
+## [1.8.1-omu.1] - 2026-11-27 (experimental alpha)
 
-First public release: an experimental, **source-only** alpha. No firmware images are published (see `docs/reports/LICENSE_CLEARANCE.md`). Based on upstream OpenMANET **1.8.1** (firmware `641b69d1`, packages `22fef8b2`, openmanetd `dc2e0bd3`). The exact commits are in [`omu.lock`](omu.lock).
+First public release: an experimental alpha with x86-64 and ARMv8 images and their corresponding source. The images are unsigned (checksums only; no permanent release key yet), and no sustained HaLow radio link has been shown on generic hardware. Based on upstream OpenMANET **1.8.1** (firmware `641b69d1`, packages `22fef8b2`, openmanetd `dc2e0bd3`). The exact commits are in [`omu.lock`](omu.lock).
 
 ### Added
 

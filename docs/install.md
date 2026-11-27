@@ -2,7 +2,7 @@
 
 > **Before you start:** read [`SECURITY.md`](../SECURITY.md#before-you-connect-a-node-to-a-network). A fresh node runs a DHCP server on its Ethernet port and has no root password. **Do not plug it into your home or office network until you have changed that.**
 
-> **Alpha: no published images.** The current release is source only (see the README's [Distribution status](../README.md#distribution-status)). Build the image yourself with [`building.md`](building.md); the files are then in `images/build/<board>/`. Their names start with `openmanet-24.10-1.8.1-…` rather than `openmanet-universal-…`. The steps below apply to your own build, and to published images once they exist.
+> **Experimental alpha.** Download the images from the [Releases page](https://github.com/ozio2k/firmware/releases); their names start with `openmanet-universal-1.8.1-omu.1-…`. Or build one yourself with [`building.md`](building.md); the files are then in `images/build/<board>/` and their names start with `openmanet-universal-24.10-1.8.1-…`. The steps below apply to both. No sustained HaLow radio link has been shown on generic hardware yet.
 
 ## 1. Pick the image
 
@@ -20,13 +20,23 @@
 cd images/build/generic-x86-64 && sha256sum -c --ignore-missing sha256sums
 ```
 
-**A published release** (once images are published): download the image, `SHA256SUMS` and `SHA256SUMS.sig` into one folder. Then, with this repository checked out (OpenSSH 8.1 or later):
+**A published release:** download the image and `SHA256SUMS` into one folder.
+
+If the release also has `SHA256SUMS.sig`, download it too and, with this repository checked out (OpenSSH 8.1 or later), run:
 
 ```sh
 tools/verify-release.sh <folder>
 ```
 
 It checks that the maintainers' release key signed `SHA256SUMS` (the key is in [`keys/`](../keys/README.md); take it from this repository, not from the release page), and then that your files match it. Both checks must pass. Don't continue if either fails.
+
+If the release has no `SHA256SUMS.sig` (1.8.1-omu.1 is unsigned: no permanent release key exists yet), check the checksums only:
+
+```sh
+sha256sum -c --ignore-missing SHA256SUMS
+```
+
+This catches a damaged download, but not files deliberately replaced together with `SHA256SUMS`. Compare `SHA256SUMS` with the hashes in this repository's `evidence/` (for example `evidence/reproducibility-x86-64.txt`), which are kept in git history separately from the release.
 
 ## 3. Write it to a USB stick
 

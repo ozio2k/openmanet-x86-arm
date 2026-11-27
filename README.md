@@ -39,9 +39,9 @@ See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) for the full plan and [`docs/hardwa
 
 | Item | Status |
 |---|---|
-| Source code (this repository and three forks) | Published (source-only alpha) |
-| Firmware images | **Licensing cleared:** openmanetd no longer contains go-alfred (C1 resolved), and the Gateworks GW16170 board file is not shipped; you install it from Gateworks with `omu-bcf` (C2). See [`docs/reports/LICENSE_CLEARANCE.md`](docs/reports/LICENSE_CLEARANCE.md). Published images appear on the [Releases page](https://github.com/ozio2k/firmware/releases). |
-| Release signatures | Tooling ready; no permanent release key yet ([`keys/README.md`](keys/README.md)) |
+| Source code (this repository and three forks) | Published |
+| Firmware images | **Licensing cleared:** openmanetd no longer contains go-alfred (C1 resolved), and the Gateworks GW16170 board file is not shipped; you install it from Gateworks with `omu-bcf` (C2). See [`docs/reports/LICENSE_CLEARANCE.md`](docs/reports/LICENSE_CLEARANCE.md). **Published:** [1.8.1-omu.1](https://github.com/ozio2k/firmware/releases) (x86-64 and ARMv8, with the corresponding source). |
+| Release signatures | Tooling ready; no permanent release key yet, so 1.8.1-omu.1 has checksums but no signature ([`keys/README.md`](keys/README.md)) |
 
 ## Known issues
 
@@ -51,7 +51,7 @@ See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) for the full plan and [`docs/hardwa
 
 ## Getting started
 
-- **Build an image** (the alpha publishes no images): [`docs/building.md`](docs/building.md)
+- **Download an image** from the [Releases page](https://github.com/ozio2k/firmware/releases), or **build one**: [`docs/building.md`](docs/building.md)
 - **Install it:** [`docs/install.md`](docs/install.md)
 - **Supported hardware:** [`docs/hardware.md`](docs/hardware.md)
 - **Recovery** (failsafe mode, reflashing, factory reset): [`docs/recovery.md`](docs/recovery.md)
