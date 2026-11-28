@@ -45,7 +45,7 @@ usb 2-1: new high-speed USB device number 8 using ehci-pci
 ```
 The radio drops off the bus and comes back, reloads its firmware, and the access point or mesh restarts. The disconnect is the first event each time, so the radio is resetting or losing power; it is not a driver command failure.
 
-**Most likely cause:** the USB port's current limit (usually 500 mA on USB 2.0). Signs that point to power rather than the driver: drops at random intervals, on more than one USB controller, at any TX power, with no over-current messages, while the same radio and cable are stable on another host. **Try a powered USB hub** (or a USB Y-cable that draws power from two ports). Please report the result in an issue, whether it fixes the problem or not.
+**Most likely cause:** the USB port's current limit (usually 500 mA on USB 2.0). Signs that point to power rather than the driver: drops at random intervals, on more than one USB controller, at any TX power, with no over-current messages, while the same radio and cable are stable on another host. **Try a powered USB hub**, or power the radio's carrier board from a USB-C port (or a USB Y-cable that draws power from two ports). Tested result: on one PC the radio reconnected about every 2 minutes from a USB-A port, with or without USB power management, and not once from a USB-C port (`evidence/t-hw-pc1-usb-c-power.txt`). Please report your result in an issue, whether it fixes the problem or not.
 
 ## SquashFS errors: "Unable to read …"
 

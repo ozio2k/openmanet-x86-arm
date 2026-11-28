@@ -49,7 +49,7 @@ Writing to the wrong device destroys its data. `tools/hw/flash-stick.sh` in this
 
 ## 4. First boot
 
-1. Connect the HaLow radio through a **powered USB hub**, and put the stick in a USB port.
+1. Connect the HaLow radio through a **powered USB hub**, or power its carrier board from a **USB-C port** (tested with a carrier board that has a USB-C connector and a USB-C to USB-C cable). A plain 500 mA USB-A port is not enough: the radio resets every few minutes. Put the stick in another USB port.
 2. **Power the computer fully off first, by switching it off at the wall or pulling the power cable.** A radio that another OS has initialised won't respond to OpenMANET until it loses power.
 3. Boot from the stick: use the boot menu key (**F12** on Dell machines), or set USB first in the firmware setup.
 4. Wait for the console prompt (`root@…:~#`), then:

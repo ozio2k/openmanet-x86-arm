@@ -30,8 +30,8 @@ See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) for the full plan and [`docs/hardwa
 | 3-node batman-adv mesh, alfred data exchange (wired) | VM | ✅ Verified | `evidence/t-vm-2-*.txt` |
 | PTT and ATAK multicast transport across the mesh | VM | ✅ Verified (transport only; audio not tested) | `evidence/t-vm-3-multicast.txt` |
 | SAE-encrypted 802.11s mesh (simulated `mac80211_hwsim` radios) | VM | ✅ Verified | `evidence/t-vm-5-sae-mesh.txt` |
-| Boots on a physical x86-64 PC; GW16170 radio enumerates and loads firmware | Hardware | ⏳ Not published yet (HW-USB-1) | — |
-| GW16170 USB link stays up under load | Hardware | ⏳ Not tested publicly (HW-USB-1) | — |
+| Boots on a physical x86-64 PC; GW16170 radio enumerates and loads firmware and its board file | Hardware | ✅ Verified (one PC, after a cold boot) | `evidence/t-hw-pc1-usb-stability-direct-port.txt`, `t-hw-pc1-usb-pm-ab.txt`, `t-hw-pc1-usb-c-power.txt` |
+| GW16170 USB link stays up | Hardware | ⚠️ Partly: 0 reconnects in about 13 min with its carrier board powered from a **USB-C** port; a reconnect about every 2 min on a 500 mA **USB-A** port. Long runs and real transmit load not tested yet | `evidence/t-hw-pc1-usb-stability-direct-port.txt`, `t-hw-pc1-usb-pm-ab.txt`, `t-hw-pc1-usb-c-power.txt` |
 | Real HaLow mesh link; interoperability with upstream OpenMANET nodes | Hardware | ⏳ Not tested (HW-MESH) | — |
 | ARMv8 on real hardware | Hardware | ⏳ Not tested | — |
 
@@ -47,7 +47,7 @@ See [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) for the full plan and [`docs/hardwa
 
 ## Known issues
 
-1. **USB power for the radio.** At up to 27 dBm the GW16170 can draw more than a 500 mA USB 2.0 port supplies; repeated USB disconnects have been seen on a low-power PC. Use a **powered USB hub** ([HW-USB-1](docs/hardware-validation.md#hw-usb-1-powered-usb-hub-test), [troubleshooting](docs/troubleshooting.md#the-radio-keeps-disconnecting)).
+1. **USB power for the radio.** The GW16170 needs more current than a 500 mA USB-A port supplies. On one PC, a radio whose carrier board was powered from a USB-A port reset itself and reconnected about every 2 minutes (no error logged first); on that PC's **USB-C** port it ran with no reconnects. Power the radio from a **USB-C port** or a **powered USB hub** ([HW-USB-1](docs/hardware-validation.md#hw-usb-1-powered-usb-hub-test), [troubleshooting](docs/troubleshooting.md#the-radio-keeps-disconnecting)).
 2. **`-110` probe failure after a warm reboot.** If another OS (for example a recent Linux kernel with the in-tree `mm81x` driver) loaded firmware into the radio, the OpenMANET 2.0.0 USB driver can't talk to it until the radio loses power. Power the computer off at the wall, or unplug the radio. See [troubleshooting](docs/troubleshooting.md#probe-failed-with-error--110).
 3. **Upstream security defaults apply** (root without a password, web UI on every interface, DHCP server on the Ethernet port). Read [`SECURITY.md`](SECURITY.md) before connecting a node to any network you care about.
 

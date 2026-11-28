@@ -22,6 +22,12 @@ Both scripts are read-only: they watch and report but change no settings. Their 
 
 **Recording.** For each run, note the host, USB port, hub or cable, TX power, antenna and image (the SHA-256 from the release, or `omu-build.stamp`). Save outputs as `evidence/t-hw-<host>-<test>-<detail>.txt`. Remove MAC addresses, serial numbers, hostnames and SSID suffixes before committing, and use a generic host label (for example `pc1`) rather than a model or owner name.
 
+## One-command kit (single radio, no network needed)
+
+`tools/hw/prep-hw-test.sh` prepares two USB sticks on a Linux computer: stick A gets the signed release image plus a launcher, and stick B (FAT32, label `OMUTEST`) gets the test scripts, the GW16170 board file and a checklist. On the node, `sh /boot/omu-test` installs the board file on the first run (then power-cycle), and on the second run records diagnostics and three USB stability watches: idle; idle with USB power management off; and with `tools/hw/omu-load.lua` sending broadcast traffic. Everything is written to stick B as it goes. Reconnects are counted from the radio's USB device number, so brief drops are not missed.
+
+Limitation: when the radio is in upstream's default access-point mode with no stations, broadcast traffic does not leave the radio (check the multicast TX queue in `load-info.txt`), so the load watch is not a transmit test in that mode.
+
 ## HW-USB-1: powered USB hub test
 
 **Question:** does the GW16170 stay on the USB bus for 30 minutes, and do any USB drops (test T-HW-5) go away when the radio has its own power supply?

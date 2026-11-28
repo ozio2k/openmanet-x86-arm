@@ -1,0 +1,20 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-only
+# Launcher for the hardware test, copied to the boot partition of the
+# OpenMANET stick by tools/hw/prep-hw-test.sh. On the node:  sh /boot/omu-test
+# Finds the results stick (the FAT disk holding omu-hw-run.sh), mounts it on
+# /mnt and runs the test. Other disks are only probed read-only.
+mkdir -p /mnt
+if [ ! -f /mnt/omu-hw-run.sh ]; then
+  for p in /dev/sd?[0-9] /dev/sd?; do
+    [ -b "$p" ] || continue
+    grep -q "^$p " /proc/mounts && continue
+    mount -t vfat -o ro "$p" /mnt 2>/dev/null || continue
+    if [ -f /mnt/omu-hw-run.sh ]; then
+      mount -o remount,rw /mnt && break
+    fi
+    umount /mnt
+  done
+fi
+[ -f /mnt/omu-hw-run.sh ] || { echo "Results stick not found. Is it plugged in? Then run: sh /boot/omu-test"; exit 1; }
+exec sh /mnt/omu-hw-run.sh

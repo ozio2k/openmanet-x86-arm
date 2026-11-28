@@ -1,0 +1,54 @@
+== T-HW HW-USB-1b single-radio test, x86-64 PC (pc1), 2026-11-28: USB power management A/B
+image: openmanet-x86-arm-1.8.1-omu.1 generic-x86-64 squashfs-combined-efi (release v1.8.1-omu.1, signed)
+radio: GW16170 (Morse MM8108, USB 325b:8100, bMaxPower 500 mA), board file installed; same motherboard USB 3 port as HW-USB-1, no hub; radio enumerates at 480 Mbit/s on the port's USB 2 bus
+cold boot (unplugged from mains 30 s) before the run; three 20-minute watches
+
+radio on USB: yes
+radio behind a hub: NO - it is plugged straight into a computer port.
+kernel log has -110 errors: no
+HaLow interface: wlh0
+USB power management at start: device 3-3: control=auto runtime_status=active usb2_hardware_lpm=n/a autosuspend_delay_ms=100 usbcore: autosuspend=2 quirks= 
+USB stability watch 1 of 3: idle, power management as booted, 20 minutes (started 01:28).
+watch 1: samples: 240 (every 5 s)   USB reconnects: 20   USB gone at a sample: 3   interface losses: 15
+watch 1: RESULT: FAIL
+Turning USB power management off for the radio (runtime only, undone by a reboot)...
+USB power management now: device 3-3: control=auto runtime_status=active usb2_hardware_lpm=n/a autosuspend_delay_ms=100 usbcore: autosuspend=-1 quirks=325b:8100:k 
+USB stability watch 2 of 3: idle, power management OFF, 20 minutes (started 01:48).
+watch 2: samples: 240 (every 5 s)   USB reconnects: 11   USB gone at a sample: 0   interface losses: 5
+watch 2: RESULT: FAIL
+USB stability watch 3 of 3: transmit load, power management OFF, 20 minutes (started 02:08).
+watch 3: samples: 240 (every 5 s)   USB reconnects: 9   USB gone at a sample: 0   interface losses: 4
+watch 3: RESULT: FAIL
+USB reconnects: watch 1 (idle, as booted) 20, watch 2 (idle, PM off) 11, watch 3 (load, PM off) 9
+OVERALL: FAIL - see the files in /mnt/results/run-20261128-012814-7236
+
+== reconnect times (UTC)
+usb-stability-1-idle: 01:29:35 01:30:15 01:30:25 01:30:45 01:31:05 01:31:40 01:32:15 01:32:36 01:33:06 01:33:26 01:33:36 01:33:56 01:34:21 01:35:16 01:38:57 01:39:07 01:39:42 01:42:22 01:44:17 01:44:58 
+usb-stability-2-idle-pm-off: 01:54:14 01:56:49 01:57:09 01:58:24 01:58:34 02:00:05 02:01:25 02:02:00 02:02:20 02:06:26 02:08:01 
+usb-stability-3-load-pm-off: 02:13:22 02:13:52 02:16:32 02:16:37 02:18:13 02:20:33 02:22:58 02:24:18 02:26:39 
+
+== reading
+- Watch 1: 14 of its 20 reconnects fall in the first 6 minutes after boot; after that about one every 2 minutes.
+- Watches 2 and 3 (autosuspend off, no-LPM quirk) keep about one every 2 minutes: USB power management does not explain the drops.
+  usb2_hardware_lpm is not offered for this device (n/a), and in watch 3 the device was never idle yet still reconnected 9 times.
+- Each drop is a clean 'USB disconnect' with no host-side error, over-current or driver warning logged before it; the radio is back in about 1.2 s.
+- Load: INVALID as an over-the-air test. wlh0 is upstream's default access point with no stations; the netdev TX counter rose (it counts frames handed to the interface)
+  but the interface's multicast TX queue sent 0 frames, so the broadcast load did not reach the air.
+
+== wlh0 multicast TXQ after load
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	0	0	0	0	0	0		0
+
+== disconnect lines in the retained kernel log
+[ 2105.886669] usb 3-3: USB disconnect, device number 35
+[ 2349.963617] usb 3-3: USB disconnect, device number 36
+[ 2445.536011] usb 3-3: USB disconnect, device number 37
+[ 2767.241481] usb 3-3: USB disconnect, device number 38
+[ 2796.512610] usb 3-3: USB disconnect, device number 39
+[ 2957.127661] usb 3-3: USB disconnect, device number 40
+[ 2963.192412] usb 3-3: USB disconnect, device number 41
+[ 3055.792940] usb 3-3: USB disconnect, device number 42
+[ 3199.910980] usb 3-3: USB disconnect, device number 43
+[ 3341.607024] usb 3-3: USB disconnect, device number 44
+[ 3423.788673] usb 3-3: USB disconnect, device number 45
+[ 3562.053963] usb 3-3: USB disconnect, device number 46

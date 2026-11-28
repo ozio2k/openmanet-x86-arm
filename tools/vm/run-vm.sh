@@ -39,4 +39,4 @@ ACCEL=kvm; [ -w /dev/kvm ] || ACCEL=tcg
 exec qemu-system-x86_64 -name "omu-vm$N" -machine q35,accel=$ACCEL -cpu max -smp 2 -m 1024 \
   -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
   -drive if=pflash,format=raw,file="$VARS" \
-  -drive file="$DISK",format=raw,if=virtio $NET "${CTL[@]}"
+  -drive file="$DISK",format=raw,if=virtio $NET "${CTL[@]}" ${OMU_VM_EXTRA:-}

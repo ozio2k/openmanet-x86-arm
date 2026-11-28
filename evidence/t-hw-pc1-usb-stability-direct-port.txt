@@ -1,0 +1,111 @@
+== T-HW HW-USB-1 single-radio test, x86-64 PC (pc1), 2026-11-27
+image: openmanet-x86-arm-1.8.1-omu.1 generic-x86-64 squashfs-combined-efi (release v1.8.1-omu.1, signed)
+radio: GW16170 (Morse MM8108, USB 325b:8100), board file bcf_mm8108_m20_us.bin installed with omu-bcf
+connection: radio directly on a PC USB 2.0 root port (lsusb -t shows no hub between radio and host)
+cold boot (unplugged from mains 30 s) before the run
+
+== results
+radio on USB: yes
+kernel log has -110 errors: no
+HaLow interface: wlh0
+watch 1: RESULT: FAIL
+load: WARNING - only 0 bytes sent in 10 s on wlh0; the load may not be reaching the radio.
+load: 0 MiB transmitted on wlh0 during watch 2.
+watch 2: RESULT: FAIL
+OVERALL: FAIL - see the files in /mnt/results/run-20261127-194541-24874
+
+== radio position in the USB tree
+/:  Bus 003.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/4p, 480M
+    |__ Port 003: Dev 079, If 0, Class=[unknown], Driver=morse_usb, 480M
+
+== watch 1 (idle, 27 dBm, 30 min) events
+19:46:41 Morse interface gone (loss 1)
+19:46:46 Morse interface back
+19:47:16 Morse interface gone (loss 2)
+19:47:21 Morse interface back
+19:49:51 Morse interface gone (loss 3)
+19:49:56 Morse interface back
+19:53:37 Morse interface gone (loss 4)
+19:53:42 Morse interface back
+19:54:12 Morse interface gone (loss 5)
+19:54:17 Morse interface back
+19:56:17 Morse interface gone (loss 6)
+19:56:22 Morse interface back
+19:58:02 Morse interface gone (loss 7)
+19:58:07 Morse interface back
+20:01:13 Morse interface gone (loss 8)
+20:01:18 Morse interface back
+20:02:58 Morse interface gone (loss 9)
+20:03:03 Morse interface back
+20:03:38 Morse interface gone (loss 10)
+20:03:43 Morse interface back
+20:05:33 Morse interface gone (loss 11)
+20:05:38 Morse interface back
+20:05:43 Morse interface gone (loss 12)
+20:05:48 Morse interface back
+20:11:54 Morse interface gone (loss 13)
+20:11:59 Morse interface back
+20:13:29 Morse interface gone (loss 14)
+20:13:34 Morse interface back
+20:14:39 Morse interface gone (loss 15)
+20:14:44 Morse interface back
+summary: samples: 360 (every 5 s)   USB drops: 0   interface losses: 15
+note: the watch samples every 5 s; the radio re-enumerates in about 1.2 s, so each event below is a full USB disconnect counted as an interface loss.
+
+== kernel: USB disconnects of the radio in the retained log window (uptime 4966 s to 7437 s)
+disconnects: 24   interval min 8 s, max 321 s, mean 106 s
+over-current / hub errors in kernel log: 0
+
+== one disconnect/reconnect cycle (kernel log excerpt)
+[ 7434.283428] morse_usb 3-3:1.0: morse_usb_reg32_read failed -19
+[ 7434.313093] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7434.319266] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7434.403083] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7434.409254] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7434.473096] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7434.479269] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7434.563075] morse_usb 3-3:1.0: morse_skbq_tx fail: -19
+[ 7434.568461] morse_usb 3-3:1.0: Command morse_cmd_config_beacon_timer 3d:420 failed with rc -19 (0x13)
+[ 7434.577945] morse_usb 3-3:1.0: morse_skbq_tx fail: -19
+[ 7434.583331] morse_usb 3-3:1.0: Command morse_cmd_set_channel 01:430 failed with rc -19 (0x13)
+[ 7434.592120] morse_usb 3-3:1.0: morse_mac_set_channel (morse_mac_change_channel): morse_cmd_set_channel() failed, ret -19
+[ 7434.603277] morse_usb 3-3:1.0: morse_skbq_tx fail: -19
+[ 7434.608668] morse_usb 3-3:1.0: Command morse_cmd_set_duty_cycle 22:440 failed with rc -19 (0x13)
+[ 7434.617734] morse_usb 3-3:1.0: morse_cmd_set_duty_cycle failed -19
+[ 7434.682742] morse_usb 3-3:1.0: morse_skbq_tx fail: -19
+[ 7434.688141] morse_usb 3-3:1.0: Command morse_cmd_disable_key 0b:450 failed with rc -19 (0x13)
+[ 7434.697038] morse_usb 3-3:1.0: morse_usb_reg32_read failed -19
+[ 7434.703155] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7434.709347] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7434.715549] morse_usb 3-3:1.0: morse_skbq_tx fail: -19
+[ 7434.720949] morse_usb 3-3:1.0: Command morse_cmd_rm_if 05:460 failed with rc -19 (0x13)
+[ 7434.729245] morse_usb 3-3:1.0: morse_cmd_rm_if failed -19
+[ 7434.734947] br-lan: port 2(wlh0) entered disabled state
+[ 7434.740667] morse_usb 3-3:1.0 wlh0 (unregistering): left allmulticast mode
+[ 7434.747828] morse_usb 3-3:1.0 wlh0 (unregistering): left promiscuous mode
+[ 7434.754896] br-lan: port 2(wlh0) entered disabled state
+[ 7435.083039] morse_usb 3-3:1.0: morse_usb_reg32_read failed -19
+[ 7435.089151] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7435.095357] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7435.101549] morse_usb 3-3:1.0: morse_usb_reg32_read failed -19
+[ 7435.107660] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7435.113862] morse_usb 3-3:1.0: morse_usb_reg32_write failed -19
+[ 7435.120325] morse_usb 3-3:1.0: USB Morse #-1 now disconnected
+[ 7435.493035] usb 3-3: new high-speed USB device number 123 using xhci_hcd
+[ 7435.677879] morse_usb 3-3:1.0: USB Morse device now attached to Morse driver (minor=-1)
+[ 7435.691769] morse_usb 3-3:1.0: Loaded firmware from morse/mm8108b2-rl.bin, size 488704, crc32 0xd5047b32
+[ 7435.701591] morse_usb 3-3:1.0: Loaded BCF from morse/bcf_boardtype_0808.bin, size 2479, crc32 0xa31464ef
+[ 7436.624639] morse_usb 3-3:1.0: morse_mac_init: WARNING enable_ps modparam must only be used for testing - use iw set power_save
+[ 7436.903266] morse_usb 3-3:1.0: Driver loaded with kernel module parameters
+[ 7437.517152] uaccess char driver major number is 241
+[ 7437.522283] morse_io: Device node '/dev/morse_io' created successfully
+[ 7437.538830] br-lan: port 2(wlh0) entered blocking state
+[ 7437.544311] br-lan: port 2(wlh0) entered disabled state
+[ 7437.549772] morse_usb 3-3:1.0 wlh0: entered allmulticast mode
+[ 7437.555793] morse_usb 3-3:1.0 wlh0: entered promiscuous mode
+[ 7437.591369] br-lan: port 2(wlh0) entered blocking state
+[ 7437.596835] br-lan: port 2(wlh0) entered forwarding state
+
+== watch 2 (intended: under load) INVALID
+The load generator failed: ping: invalid number '0.01' (BusyBox ping accepts whole seconds only). The radio sent no load traffic, so watch 2 was a second idle watch.
+summary: samples: 360 (every 5 s)   USB drops: 0   interface losses: 5

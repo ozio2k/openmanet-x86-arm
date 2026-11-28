@@ -1,0 +1,27 @@
+OpenMANET x86-ARM - hardware test checklist
+===========================================
+
+You need: stick A (OpenMANET), stick B (OMUTEST results), the GW16170 radio
+with antenna, a keyboard and screen (a powered USB hub if you have one).
+Keep the Ethernet cable UNPLUGGED (a fresh node runs a DHCP server on it).
+
+1. Shut the computer down. Unplug it from the wall for 30 seconds.
+2. Plug the radio into the SAME USB port as last time (straight into the
+   computer is fine; with a powered hub, use the hub). Put stick A and
+   stick B into other ports.
+3. Plug the computer back in, power on, open the boot menu (often F12, F8 or
+   F11) and boot stick A. Secure Boot must be off.
+4. Press Enter for a shell (you are root, no password). Type:
+       sh /boot/omu-test
+5. First time only: it installs the radio board file and tells you to
+   power off. Type   poweroff   then unplug the computer from the wall
+   for 30 seconds, and go back to step 3.
+6. Second time: it runs about 11 minutes (three 3-minute watches: idle;
+   idle with USB power saving off; transmitting with it off) and prints
+   OVERALL: PASS or FAIL.
+   Leave it alone until then. If the computer reboots or freezes on its own,
+   just do steps 3-4 again; what was written so far is kept.
+7. Type   poweroff . Remove stick A. Boot your normal system with stick B
+   still plugged in.
+8. The results are in results/run-*/ on stick B. SUMMARY.txt has the
+   overview; remove MAC addresses and serial numbers before sharing them.

@@ -1,0 +1,31 @@
+== T-HW HW-USB-1c single-radio test, x86-64 PC (pc1), 2026-11-28: radio carrier powered from a USB-C port
+image: openmanet-x86-arm-1.8.1-omu.1 generic-x86-64 squashfs-combined-efi (release v1.8.1-omu.1, signed)
+radio: GW16170 (Morse MM8108, USB 325b:8100) in a mini-PCIe-to-USB carrier board powered only by its USB cable
+change from HW-USB-1/1b: carrier connected with a USB-C to USB-C cable to a motherboard USB-C port (before: USB-A port)
+cold boot (unplugged from mains 30 s); three 3-minute watches
+
+radio on USB: yes
+kernel log has -110 errors: no
+HaLow interface: wlh0
+watch 1: samples: 36 (every 5 s)   USB reconnects: 0   USB gone at a sample: 0   interface losses: 0
+watch 1: RESULT: PASS (radio stayed on USB for 3 minutes)
+watch 2: samples: 36 (every 5 s)   USB reconnects: 0   USB gone at a sample: 0   interface losses: 0
+watch 2: RESULT: PASS (radio stayed on USB for 3 minutes)
+watch 3: samples: 36 (every 5 s)   USB reconnects: 0   USB gone at a sample: 0   interface losses: 0
+watch 3: RESULT: PASS (radio stayed on USB for 3 minutes)
+USB reconnects: watch 1 (idle, as booted) 0, watch 2 (idle, PM off) 0, watch 3 (load, PM off) 0
+OVERALL: PASS - the radio stayed on USB in all three watches.
+
+== whole boot, from the kernel log
+radio USB disconnects since power-on: 0 (the one firmware reload at ~257 s is the test's own deliberate re-attach before watch 2)
+over-current messages: 0
+
+== comparison, same radio, carrier, image and PC
+USB-A port (HW-USB-1b): 14 reconnects in the first 6 min after boot, then about 1 every 2 min, with or without USB power management
+USB-C port (this run):  0 reconnects from power-on to the end of the run (about 13 min)
+
+== limits
+- Short run (about 13 min of radio uptime). A 30-60 min run should confirm it.
+- The transmit-load watch did not put traffic on the air: wlh0 is upstream's default access point with no stations, and its multicast
+  TX queue sent 0 frames (the netdev TX counter only counts frames handed to the interface). Stability under real transmit load is untested.
+- Single radio: no HaLow link to another node was tested.

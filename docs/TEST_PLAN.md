@@ -56,7 +56,7 @@ Rule: **a test passes only when its evidence is captured in `evidence/`** (logs,
 | T-HW-3 | x86-64 PC | USB boot | Boots; console; GW16170 works; internal disks untouched (hash before and after) | Results from private test hardware are not published; rerun with the procedures in `hardware-validation.md` and publish anonymised evidence. |
 | T-HW-3b | x86-64 PC | Install to the internal drive | Internal install reads back identical to the image | Results from private test hardware are not published; rerun with the procedures in `hardware-validation.md` and publish anonymised evidence. |
 | T-HW-4 | CM4 (upstream board) | Regression on the fork build | Same behaviour as an upstream image | Config level only (T-BLD-1) |
-| T-HW-5 | USB power | GW16170 at maximum TX power | No brown-out or USB resets during a 30-minute iperf run | Not yet published. Use HW-USB-1 (powered hub). |
+| T-HW-5 | USB power | GW16170 at maximum TX power | No brown-out or USB resets during a 30-minute iperf run | **Partly.** Single radio, one PC, default AP mode at 27 dBm: about one USB reconnect every 2 min from a USB-A port (USB power management ruled out); 0 in about 13 min from a USB-C port. Real over-the-air load and the 30-minute run are still open (`evidence/t-hw-pc1-*.txt`). |
 
 Procedures for the open hardware tests: [`hardware-validation.md`](hardware-validation.md). **HW-USB-1** (powered hub) settles T-HW-5's cause; **HW-MESH** covers T-INT-1–3 and T-HW-5 under load.
 
